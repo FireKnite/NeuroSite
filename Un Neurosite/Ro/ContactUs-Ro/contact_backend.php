@@ -66,7 +66,7 @@ try {
     $rateLimit->execute([$ipAddress]);
     if ((int) $rateLimit->fetchColumn() >= 3) {
         http_response_code(429);
-        echo json_encode(['success' => false, 'message' => 'Too many messages. Please try again in a minute.']);
+        echo json_encode(['success' => false, 'message' => 'Prea multe mesaje. Încearcă din nou peste un minut.']);
         exit;
     }
     
@@ -203,7 +203,7 @@ try {
     // Success response
     echo json_encode([
         'success' => true,
-        'message' => 'Message sent successfully! We\'ll get back to you soon.',
+        'message' => 'Mesaj trimis cu succes! Revenim cât mai curând.',
         'id' => $pdo->lastInsertId()
     ]);
     
@@ -212,7 +212,7 @@ try {
     http_response_code(500);
     echo json_encode([
         'success' => false,
-        'message' => 'We could not send your message right now. Please try again later.'
+        'message' => 'Mesajul nu a putut fi trimis acum. Încearcă din nou mai târziu.'
     ]);
 }
 ?>

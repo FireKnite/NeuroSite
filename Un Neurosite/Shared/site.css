@@ -1,0 +1,92 @@
+/* Stil comun pentru Home și Sponsors (RO și EN). */
+.nx { max-width: 1200px; margin: 0 auto 80px; padding: 0 20px; position: relative; z-index: 1; font-family: 'Poppins', sans-serif; color: #fff; text-align: center; }
+.nx-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Plutire: elementul urcă și coboară lin. --d decalează ritmul fiecăruia. */
+@keyframes nx-float { 0%, 100% { transform: translateY(calc(var(--h, 7px) * -1)); } 50% { transform: translateY(var(--h, 7px)); } }
+.nx-float { animation: nx-float 5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+
+.nx-button {
+    display: inline-block; padding: 16px 38px; border-radius: 18px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.15rem;
+    background: linear-gradient(135deg, #9370db, #8a2be2); box-shadow: 0 0 24px rgba(138, 43, 226, 0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.nx-button:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 36px rgba(138, 43, 226, 0.8); }
+.nx a:focus-visible { outline: 3px solid #ffa500; outline-offset: 4px; }
+
+/* ---------- Home ---------- */
+.nx-motto { font-size: clamp(1.6rem, 4.2vw, 3rem); font-weight: 700; font-style: italic; line-height: 1.3; color: #d6b3ff; text-shadow: 0 0 28px rgba(184, 57, 212, 0.55); margin: 10px 0 24px; }
+.nx-intro { color: #d8d3e2; font-size: 1.1rem; margin-bottom: 44px; }
+.nx-season { display: inline-block; width: min(100%, 520px); padding: 34px 32px 26px; margin-bottom: 48px; border-radius: 24px; border: 1px solid rgba(255, 208, 0, 0.35); background: linear-gradient(135deg, rgba(255, 208, 0, 0.26), rgba(0, 0, 0, 0.45)); }
+.nx-season img { width: 100%; height: auto; display: block; margin-bottom: 14px; }
+.nx-season span { color: #ffd000; font-weight: 600; }
+.nx-support { margin-bottom: 72px; }
+.nx-support p { margin-bottom: 18px; font-size: 1.1rem; }
+
+.nx-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.nx-link { position: relative; min-height: 230px; border-radius: 20px; overflow: hidden; display: flex; align-items: flex-end; text-align: left; text-decoration: none; color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.nx-link img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.nx-link::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(18, 4, 34, 0.94), rgba(18, 4, 34, 0.15) 75%); }
+.nx-link div { position: relative; z-index: 1; padding: 22px; }
+.nx-link h2 { font-size: 1.4rem; }
+.nx-link p { color: #d8d3e2; font-size: 0.95rem; }
+.nx-link:hover { transform: translateY(-6px); box-shadow: 0 10px 40px rgba(138, 43, 226, 0.45); }
+.nx-link:hover img { transform: scale(1.06); }
+
+/* ---------- Sponsors ---------- */
+.nx-sponsors { padding-top: 130px; }
+.nx-ring { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px 26px; align-items: center; margin-bottom: 110px; }
+.nx-center { grid-column: 2 / span 3; grid-row: 2; padding: 34px 0; }
+.nx-center > img { width: 250px; height: auto; margin: -28px 0 -34px; filter: drop-shadow(0 0 34px rgba(184, 57, 212, 0.55)); }
+.nx-you { display: inline-flex; flex-direction: column; align-items: center; margin-top: 30px; padding: 18px 44px; border: 2px dashed rgba(255, 165, 0, 0.7); border-radius: 22px; color: #fff; text-decoration: none; transition: background 0.3s ease, transform 0.3s ease; }
+.nx-you b { font-size: 3.4rem; line-height: 1.1; color: #ffa500; }
+.nx-you span { font-size: 1.15rem; font-weight: 600; }
+.nx-you:hover { background: rgba(255, 165, 0, 0.14); transform: scale(1.05); }
+.nx-logo { height: 130px; padding: 24px; border-radius: 16px; background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease; }
+.nx-logo:hover { transform: scale(1.08); background: rgba(255, 255, 255, 0.2); box-shadow: 0 8px 36px rgba(138, 43, 226, 0.45); }
+.nx-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.nx-logo img.nx-white { filter: brightness(0) invert(1); }
+
+/* Orbita (Shared/orbit.js). Fără JavaScript rămâne grila de mai sus. */
+.nx-orbit { display: block; position: relative; height: 800px; margin-bottom: 24px; background: radial-gradient(closest-side, rgba(138, 43, 226, 0.28), rgba(138, 43, 226, 0.08) 55%, transparent); }
+.nx-orbit .nx-center { position: absolute; left: 50%; top: 50%; width: 290px; transform: translate(-50%, -50%); padding: 0; }
+.nx-orbit .nx-you { margin-top: 0; padding: 12px 34px; }
+.nx-orbit .nx-body { position: absolute; left: 50%; top: 50%; width: calc(156px * var(--s, 1)); will-change: transform; }
+.nx-orbit .nx-logo { height: calc(92px * var(--s, 1)); padding: 16px; }
+.nx-orbit .nx-body:nth-child(5n) { --s: 0.88; }
+.nx-orbit .nx-body:nth-child(3n + 1) { --s: 1.08; }
+.nx-orbit .nx-body:nth-child(4n + 2) { --s: 0.94; }
+.nx-pause { margin-bottom: 90px; padding: 8px 18px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 12px; background: none; color: #d8d3e2; font: 500 0.9rem 'Poppins', sans-serif; cursor: pointer; }
+.nx-pause:hover { color: #fff; border-color: #fff; }
+.nx-pause:focus-visible { outline: 3px solid #ffa500; outline-offset: 3px; }
+.nx-pause[hidden] { display: none; }
+
+.nx h2.nx-heading { font-size: clamp(1.7rem, 4vw, 2.6rem); margin-bottom: 12px; }
+.nx-text { max-width: 640px; margin: 0 auto 38px; line-height: 1.7; color: #d8d3e2; }
+.nx-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin-bottom: 80px; }
+.nx-gallery figure { border-radius: 18px; overflow: hidden; background: #18171c; border: 1px solid rgba(255, 255, 255, 0.2); }
+.nx-gallery img, .nx-empty { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: flex; align-items: center; justify-content: center; }
+.nx-empty { font-size: 2.6rem; color: rgba(255, 255, 255, 0.25); }
+.nx-gallery figcaption { padding: 14px 18px; color: #d8d3e2; }
+.nx-gallery .nx-soon { border-style: dashed; opacity: 0.7; }
+
+@media (max-width: 768px) {
+    .nx-links, .nx-gallery { grid-template-columns: 1fr; }
+    .nx-link { min-height: 180px; }
+    .nx-sponsors { padding-top: 90px; }
+    .nx-ring { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; margin-bottom: 80px; }
+    .nx-center { grid-column: 1 / -1; grid-row: auto; order: -1; padding: 10px 0 20px; }
+    .nx-logo { height: 105px; padding: 18px; }
+    .nx-orbit { height: 700px; }
+    .nx-orbit .nx-center { width: 118px; }
+    .nx-orbit .nx-center > img { width: 118px; margin: -12px 0 -10px; }
+    .nx-orbit .nx-you { padding: 8px 6px; width: 118px; }
+    .nx-orbit .nx-you b { font-size: 2.2rem; }
+    .nx-orbit .nx-you span { font-size: 0.85rem; }
+    .nx-orbit .nx-body { width: min(76px, 21.5vw); }
+    .nx-orbit .nx-logo { height: 50px; padding: 8px; border-radius: 10px; }
+}
+/* Când animațiile sunt oprite în sistem, plutirea rămâne, dar mai mică și mai lentă. */
+@media (prefers-reduced-motion: reduce) {
+    .nx-float { --h: 4px; animation-duration: 8s; }
+}

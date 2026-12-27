@@ -4,59 +4,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neurobotix - Sponsors</title>
+    <meta name="description" content="The sponsors of the Neurobotix robotics team and how you can support us.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Sponsors+Navbar+particles+footer.css">
+    <link rel="stylesheet" href="../../Shared/site.css">
     <script defer src="Sponsors+Navbar+particles.js"></script>
+    <script defer src="../../Shared/orbit.js"></script>
+    <link rel="stylesheet" href="../../Shared/common.css">
+    <script defer src="../../Shared/common.js"></script>
 </head>
 <body>
     <div id="particles"></div>
     <nav class="navbar">
-        <div class="hamburger">
+        <button type="button" class="hamburger" aria-label="Menu" aria-expanded="false">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
-        </div>
+        </button>
         <ul>
             <li><a href="../../Eng/Home-Eng/Home.html">Home</a></li>
             <li><a href="../../Eng/OurStory-Eng/OurStory.html">Our Story</a></li>
-            <li><a href="../../Eng/OurTeam-Eng/OurTeam.html">The Team</a></li>
+            <li><a href="../../Eng/Events-Eng/Events.html">Events</a></li>
             <li class="language-switcher">
-                <button id="langBtn" class="lang-btn" onclick="toggleLanguage()">
+                <button id="langBtn" aria-label="EN, switch to Romanian" class="lang-btn" onclick="toggleLanguage()">
                     <span class="lang-text">RO</span>
                     <i class="fas fa-globe lang-icon"></i>
                 </button>
             </li>
-            <li><a href="../../Eng/Events-Eng/Events.html">Events</a></li>
             <li><a href="../../Eng/Sponors-Eng/Sponsors.html">Sponsors</a></li>
+            <li><a href="../../Eng/OurTeam-Eng/OurTeam.html">The Team</a></li>
             <li><a href="../../Eng/ContactUs-Eng/Contact.html">Contact Us</a></li>
         </ul>
     </nav>
-    <header class="header" style="margin-bottom: 3%;">
-        <img src="../../images/LogoMain/NeuroBotix-1024275.png" alt="Neurobotix Logo" width="56%" height="20%">
-    </header>
-    <main style="min-height: 60vh;">
-        <div class="sponsors-container">
-            <div class="title-images">
-                <h2 class="page-title" id="sponsor-title-text">Our Sponsors</h2>
+    <main class="nx nx-sponsors">
+        <h1 class="nx-hidden">Neurobotix sponsors</h1>
+        <div class="nx-ring">
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/smart-soft-power.webp" alt="Smart Soft Power" class="nx-white"></div></div>
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/raiffaisen.webp" alt="Raiffeisen Bank"></div></div>
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/adobe.webp" alt="Adobe"></div></div>
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/orkla.webp" alt="Orkla Foods România" class="nx-white"></div></div>
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/tei.webp" alt="Farmacia Tei"></div></div>
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/sanpaulo.webp" alt="Intesa Sanpaolo" class="nx-white"></div></div>
+            <div class="nx-center">
+                <img class="nx-float" src="../../images/LogoMain/lHAqdL37_400x400.png" alt="Neurobotix" width="400" height="400">
+                <div><a class="nx-you" href="../ContactUs-Eng/Contact.html"><b aria-hidden="true">?</b><span>This could be you</span></a></div>
             </div>
-            <div class="sponsors-grid">
-                <div class="sponsor-logo"><img src="../../images/Sponsors/smart soft power.jpg" alt="Soter & Partners" class=" logo-enlarged"></div>
-                <div class="sponsor-logo"><img src="../../images/Sponsors/Raiffaisen.png" alt="Raiffeisen Bank" class="no-invert logo-extra-large "></div>
-                <div class="sponsor-logo"><img src="../../images/Sponsors/adobe.png" alt="Adobe" class="no-inver logo-extra-large"></div>
-                <div class="sponsor-logo"><img src="../../images/Sponsors/orkla.png" alt="Orkla" class="logo-enlarged"></div>
-               <!--  <div class="sponsor-logo"><img src="../../images/Sponsors/Romgaz.png" alt="Rom Gaz" class="no-invert logo-enlarged"></div> -->
-                <div class="sponsor-logo"><img src="../../images/Sponsors/tei.png" alt="Farmacia Tei" class="no-invert logo-enlarged"></div>
-                <div class="sponsor-logo"><img src="../../images/Sponsors/sanpaulo.png" alt="Intesa Sanpaolo Bank" class="no-invert logo-enlarged"></div>
-                <div class="sponsor-logo"><img src="../../images/Sponsors/exminds.png" alt="Ex Minds" class="no-invert logo-enlarged"></div>
-                <div class="sponsor-logo"><img src="../../images/Sponsors/twominds.png" alt="Two Minds" class="no-invert"></div>
-                <div class="sponsor-logo"><img src="../../images/Sponsors/autostick.png" alt="Auto Stick" class="logo-enlarged"></div>
-                <div class="sponsor-logo"><img src="../../images/Sponsors/tud.png" alt="TUD Group" class="no-invert"></div>
-                <div class="sponsor-logo"><img src="../../images/Sponsors/project1.png" alt="Project1" class=" logo-enlarged"></div>
-                <div class="sponsor-logo"><img src="../../images/Sponsors/micgroup.png" alt="Micro Grup" class=" no-invert logo-enlarged"></div>
-                
-            </div>
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/exminds.webp" alt="Ex Minds"></div></div>
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/twominds.webp" alt="Two Minds"></div></div>
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/autostick.webp" alt="Autostick" class="nx-white"></div></div>
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/tud.webp" alt="TUD Group"></div></div>
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/project1.webp" alt="Project1" class="nx-white"></div></div>
+            <div class="nx-body"><div class="nx-logo"><img src="../../images/web/sponsors/micgroup.webp" alt="Micro Grup"></div></div>
         </div>
+        <button class="nx-pause" type="button" data-pause="Pause motion" data-play="Resume motion" hidden>Pause motion</button>
+        <h2 class="nx-heading">How our sponsors were seen</h2>
+        <p class="nx-text">A few moments when our sponsors were there with us, in plain sight.</p>
+        <div class="nx-gallery">
+            <figure><img src="../../images/web/home/istanbul.webp" alt="At the Istanbul Premier Event, with our sponsor board" loading="lazy"><figcaption>At the Istanbul Premier Event, with our sponsor board</figcaption></figure>
+            <figure><img src="../../images/web/sponsors/panou-istanbul.webp" alt="A closer look at our sponsor board" loading="lazy"><figcaption>A closer look at our sponsor board</figcaption></figure>
+            <figure class="nx-soon"><div class="nx-empty"><i class="fas fa-image" aria-hidden="true"></i></div><figcaption>Logo on the robot · photo coming soon</figcaption></figure>
+            <figure class="nx-soon"><div class="nx-empty"><i class="fas fa-image" aria-hidden="true"></i></div><figcaption>Other appearances · photo coming soon</figcaption></figure>
+        </div>
+        <h2 class="nx-heading">Let's talk</h2>
+        <p class="nx-text">Every partnership is different. Tell us what you are looking for and we will do our best to make you as visible as possible.</p>
+        <a class="nx-button" href="../ContactUs-Eng/Contact.html">Contact us</a>
     </main>
     <footer class="footer">
         <div class="footer-content">
@@ -71,7 +83,7 @@
                 </div>
             </div>
             <div class="footer-copyright">
-                © 2024 Neurobotix. All rights reserved.
+                © 2026 Neurobotix. All rights reserved.
             </div>
             <div class="footer-socials">
                 <a href="https://www.facebook.com/neurobotix" target="_blank" class="social-icon"><img src="../../images/Logos (footer)/facebook-d1e2fb0b.png" alt="Facebook"></a>

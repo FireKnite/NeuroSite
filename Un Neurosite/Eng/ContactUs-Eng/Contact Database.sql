@@ -6,7 +6,7 @@ USE neurobotix_contact;
 CREATE TABLE IF NOT EXISTS contact_messages (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL,
+    email VARCHAR(254) NOT NULL,
     message TEXT NOT NULL,
     ip_address VARCHAR(45),
     user_agent TEXT,

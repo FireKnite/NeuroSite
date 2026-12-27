@@ -1,0 +1,65 @@
+/* Stil comun pentru Events și paginile de categorii. Culorile sunt cele existente ale site-ului. */
+.ev-wrap { max-width: 1200px; margin: 0 auto 80px; padding: 0 20px; font-family: 'Poppins', sans-serif; color: #fff; position: relative; z-index: 1; }
+.ev-title { font-size: clamp(2rem, 5vw, 3rem); text-align: center; margin-bottom: 12px; }
+.ev-lead { max-width: 640px; margin: 0 auto 48px; text-align: center; line-height: 1.6; color: #d8d3e2; }
+
+.ev-categories, .ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+.ev-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+
+.ev-category, .ev-card {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: linear-gradient(135deg, rgba(147, 112, 219, 0.22), rgba(0, 0, 0, 0.45));
+    border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ev-category { padding: 36px 28px; text-align: center; align-items: center; }
+.ev-category:hover, .ev-card:hover { transform: translateY(-5px); box-shadow: 0 8px 40px rgba(138, 43, 226, 0.35); }
+.ev-category > i { font-size: 2.6rem; color: #ffa500; margin-bottom: 20px; }
+.ev-category h3 { font-size: 1.4rem; margin-bottom: 10px; }
+.ev-category p { line-height: 1.6; color: #d8d3e2; margin-bottom: 18px; }
+.ev-mini { display: flex; justify-content: center; gap: 34px; margin: auto 0 22px; }
+.ev-mini div { display: flex; flex-direction: column-reverse; }
+.ev-mini dd { font-size: 1.7rem; font-weight: 700; color: #ffa500; line-height: 1.2; }
+.ev-mini dt { font-size: 0.85rem; color: #d8d3e2; }
+
+.ev-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 64px; }
+.ev-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: 24px 14px; text-align: center; background: #1a1a1a; border-radius: 16px; box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.ev-stats div:hover { transform: translateY(-6px); box-shadow: 0 10px 25px rgba(147, 112, 219, 0.4); }
+.ev-stats dd { font-size: 2.3rem; font-weight: 700; color: #fff; line-height: 1.3; }
+.ev-stats dt { color: #a9a4b3; }
+
+.ev-subtitle { font-size: clamp(1.5rem, 3.4vw, 2rem); text-align: center; margin-bottom: 28px; }
+.ev-featured { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-bottom: 72px; }
+.ev-featured .ev-card { border-color: rgba(255, 165, 0, 0.55); background: linear-gradient(135deg, rgba(255, 165, 0, 0.16), rgba(0, 0, 0, 0.45)); }
+.ev-featured .ev-body h3 { font-size: 1.4rem; }
+@media (max-width: 768px) {
+    .ev-stats { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .ev-featured { grid-template-columns: 1fr; }
+}
+
+.ev-button {
+    display: inline-block; padding: 12px 26px; border: 0; border-radius: 15px; cursor: pointer;
+    background: linear-gradient(135deg, #9370db, #8a2be2); color: #fff; text-decoration: none;
+    font: 600 1rem 'Poppins', sans-serif; transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ev-button:hover { transform: translateY(-3px); box-shadow: 0 0 20px rgba(138, 43, 226, 0.6); }
+.ev-more { display: block; margin: 40px auto 0; }
+.ev-more[hidden] { display: none; }
+.ev-back { display: inline-block; margin-bottom: 20px; color: #c9b3f5; text-decoration: none; }
+.ev-back:hover { color: #fff; }
+.ev-button:focus-visible, .ev-back:focus-visible { outline: 3px solid #ffa500; outline-offset: 3px; }
+
+.ev-media { aspect-ratio: 16 / 10; background: #18171c; display: flex; align-items: center; justify-content: center; }
+.ev-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ev-media i { font-size: 2.4rem; color: rgba(255, 255, 255, 0.25); }
+.ev-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.ev-body h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.ev-meta { color: #ffa500; font-size: 0.9rem; margin-bottom: 12px; }
+.ev-body p { font-size: 0.95rem; line-height: 1.6; color: #d8d3e2; margin-bottom: 16px; }
+.ev-reach { margin-top: auto; font-size: 0.85rem; font-weight: 600; color: #c9b3f5; }
+.ev-placeholder { border-style: dashed; opacity: 0.7; }
+
+@media (prefers-reduced-motion: reduce) {
+    .ev-category, .ev-card, .ev-button { transition: none; }
+    .ev-category:hover, .ev-card:hover, .ev-button:hover { transform: none; }
+}

@@ -168,18 +168,18 @@ function handleContactForm(e) {
     
     // Basic validation
     if (!name || !email || !message) {
-        showNotification('Please fill in all fields', 'error');
+        showNotification('Completează toate câmpurile.', 'error');
         return;
     }
     
     if (!isValidEmail(email)) {
-        showNotification('Please enter a valid email address', 'error');
+        showNotification('Introdu o adresă de email validă.', 'error');
         return;
     }
     
     const submitBtn = e.target.querySelector('.submit-btn');
     const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Sending...';
+    submitBtn.textContent = 'Se trimite...';
     submitBtn.disabled = true;
     
     const data = { name, email, message, website };
@@ -203,7 +203,7 @@ function handleContactForm(e) {
     })
     .catch(error => {
         console.error('Error:', error);
-        showNotification('Failed to send message. Please try again.', 'error');
+        showNotification('Mesajul nu a putut fi trimis. Încearcă din nou.', 'error');
     })
     .finally(() => {
         submitBtn.textContent = originalText;

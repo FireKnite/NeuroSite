@@ -192,26 +192,6 @@ function updateSponsorParticles() {
     createOrUpdateParticles(particleCount);
 }
 
-// === Sponsor title image fallback (unchanged) ===
-document.addEventListener('DOMContentLoaded', function() {
-    const titleImage = document.getElementById('sponsor-title-image');
-    const titleText = document.getElementById('sponsor-title-text');
-
-    const imageTester = new Image();
-
-    imageTester.onload = function() {
-        titleImage.style.display = 'block';
-        titleText.style.display = 'none';
-    };
-    
-    imageTester.onerror = function() {
-        titleImage.style.display = 'none';
-        titleText.style.display = 'block';
-    };
-
-    imageTester.src = titleImage.src;
-});
-
 // === Language switching ===
 let currentLanguage = 'RO';
 

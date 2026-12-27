@@ -201,6 +201,9 @@ const languagePaths = {
     'OurStory.html': { ro: '../../Ro/OurStory-Ro/OurStory.html', eng: '../../Eng/OurStory-Eng/OurStory.html' },
     'OurTeam.html': { ro: '../../Ro/OurTeam-Ro/OurTeam.html', eng: '../../Eng/OurTeam-Eng/OurTeam.html' },
     'Events.html': { ro: '../../Ro/Events-Ro/Events.html', eng: '../../Eng/Events-Eng/Events.html' },
+    'Ambassadors.html': { ro: '../../Ro/Events-Ro/Ambassadors.html', eng: '../../Eng/Events-Eng/Ambassadors.html' },
+    'Schools.html': { ro: '../../Ro/Events-Ro/Schools.html', eng: '../../Eng/Events-Eng/Schools.html' },
+    'Mentoring.html': { ro: '../../Ro/Events-Ro/Mentoring.html', eng: '../../Eng/Events-Eng/Mentoring.html' },
     'Sponsors.html': { ro: '../../Ro/Sponors-Ro/Sponsors.html', eng: '../../Eng/Sponors-Eng/Sponsors.html' },
     'Contact.html': { ro: '../../Ro/ContactUs-Ro/Contact.html', eng: '../../Eng/ContactUs-Eng/Contact.html' }
 };
