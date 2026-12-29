@@ -8,8 +8,9 @@
     <meta name="description" content="Contact the Neurobotix robotics team from Bucharest.">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../Shared/fonts.css">
     <link rel="stylesheet" href="Contact.css">
+    <script defer src="../../Shared/contact-config.js"></script>
     <script defer src="Contact.js"></script>
     <link rel="stylesheet" href="../../Shared/common.css">
     <link rel="stylesheet" href="../../Shared/phone.css" media="(max-width: 768px)">
@@ -75,6 +76,28 @@
                     </div>
                     <button type="submit" class="submit-btn">Send</button>
                 </form>
+                <div class="privacy">
+                    <p>We only use your details to reply to you and delete them after 6 months at most.</p>
+                    <details>
+                        <summary>How we use your data</summary>
+                        <dl>
+                            <dt>Who is responsible</dt>
+                            <dd>Asociația Părinți-Profesori din CNMV (the parents and teachers association), which coordinates the clubs in our school. You can write to us at <a href="mailto:neurobotix@cnmv.ro">neurobotix@cnmv.ro</a>.</dd>
+                            <dt>What we use and why</dt>
+                            <dd>Your name, email address and message, only to reply to you. We rely on our legitimate interest in answering people who write to us.</dd>
+                            <dt>Who sees them</dt>
+                            <dd>The coordinators and mentors of the Neurobotix team, and Forminit, the service that delivers the messages to us.</dd>
+                            <dt>How long we keep them</dt>
+                            <dd>6 months at most, then we delete them.</dd>
+                            <dt>When you visit the site</dt>
+                            <dd>GitHub, which hosts the site, and Cloudflare, which provides the icons, receive your IP address and may process it outside the European Union. Google receives it only if you open the map.</dd>
+                            <dt>Your rights</dt>
+                            <dd>You can ask at any time to see, correct or delete your data, and you can object to its use. You can also contact the Romanian data protection authority, <a href="https://www.dataprotection.ro" target="_blank" rel="noopener noreferrer">ANSPDCP</a>.</dd>
+                            <dt>Photos</dt>
+                            <dd>If you appear in a photo on this site and would like it removed, write to us at the same address.</dd>
+                        </dl>
+                    </details>
+                </div>
             </div>
 
             <div class="contact-right">
@@ -89,7 +112,13 @@
                     </div>
                 </div>
                 <div class="map-container">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2848.695017468659!2d26.122550876678076!3d44.439417901226726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff2ddb84534b%3A0x876cf63f515f022e!2sColegiul%20Na%C8%9Bional%20%22Mihai%20Viteazul%22!5e0!3m2!1sen!2sro!4v1716576050066!5m2!1sen!2sro" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <!-- Harta Google se încarcă doar după apăsare (Contact.js) -->
+                    <div class="map-ask" data-map="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2848.695017468659!2d26.122550876678076!3d44.439417901226726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff2ddb84534b%3A0x876cf63f515f022e!2sColegiul%20Na%C8%9Bional%20%22Mihai%20Viteazul%22!5e0!3m2!1sen!2sro!4v1716576050066!5m2!1sen!2sro" data-title="Map: &quot;Mihai Viteazul&quot; National College, Bucharest">
+                        <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+                        <button type="button" class="map-show">Show the map</button>
+                        <p>The map is provided by Google. When you tap, Google receives your IP address and may use cookies.</p>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Colegiul+National+Mihai+Viteazul+Bucuresti" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+                    </div>
                 </div>
             </div>
         </div>

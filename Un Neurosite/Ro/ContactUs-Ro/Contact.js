@@ -155,11 +155,6 @@ document.addEventListener('DOMContentLoaded', () => {
 function handleContactForm(e) {
     e.preventDefault();
 
-    if (window.location.protocol === 'file:') {
-        showNotification('Formularul de contact necesită un server web cu PHP pentru a trimite mesaje.', 'info');
-        return;
-    }
-    
     const formData = new FormData(e.target);
     const name = formData.get('name');
     const email = formData.get('email');
@@ -177,38 +172,50 @@ function handleContactForm(e) {
         return;
     }
     
-    const submitBtn = e.target.querySelector('.submit-btn');
-    const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Se trimite...';
-    submitBtn.disabled = true;
-    
-    const data = { name, email, message, website };
-    
-    fetch('contact_backend.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data)
-    })
-    .then(response => response.json())
-    .then(result => {
-        if (result.success) {
-            showNotification(result.message, 'success');
-            e.target.reset();
-            document.querySelectorAll('.form-group').forEach(group => {
-                group.classList.remove('focused');
-            });
+    if (website) return;     // câmpul ascuns, completat doar de roboți
+
+    const formId = window.NEUROBOTIX_FORM_ID;
+    if (formId) {
+        sendMessage(formId, { name, email, message }, e.target);
+        return;
+    }
+
+    /* Fără Form ID (Shared/contact-config.js): mesajul se trimite din aplicația de email a vizitatorului. */
+    const subject = encodeURIComponent(`Mesaj de pe site de la ${name}`);
+    const body = encodeURIComponent(`${message}\n\n${name}\n${email}`);
+    window.location.href = `mailto:neurobotix@cnmv.ro?subject=${subject}&body=${body}`;
+    showNotification('Se deschide aplicația de email cu mesajul pregătit. Dacă nu apare, ne puteți scrie la neurobotix@cnmv.ro.', 'info');
+}
+
+async function sendMessage(formId, { name, email, message }, form) {
+    const button = form.querySelector('.submit-btn');
+    const label = button.textContent;
+    button.textContent = 'Se trimite...';
+    button.disabled = true;
+    try {
+        const response = await fetch(`https://forminit.com/f/${encodeURIComponent(formId)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ blocks: [
+                { type: 'sender', properties: { email, fullName: name } },
+                { type: 'text', name: 'message', value: message },
+            ] }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (response.ok && result.success) {
+            form.reset();
+            showNotification('Mesajul a fost trimis. Vă mulțumim! Vă răspundem cât mai curând.', 'success');
         } else {
-            showNotification(result.message, 'error');
+            console.warn('Forminit:', response.status, result.error || '');
+            showNotification(response.status === 429 ? 'Ați trimis deja un mesaj. Mai încercați peste câteva secunde.' : 'Mesajul nu a putut fi trimis. Ne puteți scrie la neurobotix@cnmv.ro.', 'error');
         }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showNotification('Mesajul nu a putut fi trimis. Încearcă din nou.', 'error');
-    })
-    .finally(() => {
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
-    });
+    } catch (error) {
+        console.warn('Forminit:', error);
+        showNotification('Mesajul nu a putut fi trimis. Ne puteți scrie la neurobotix@cnmv.ro.', 'error');
+    } finally {
+        button.textContent = label;
+        button.disabled = false;
+    }
 }
 
 function isValidEmail(email) {
@@ -370,3 +377,21 @@ function toggleLanguage() {
         langBtn.classList.remove('active');
     }, 2000);
 }
+
+/* Harta Google: nimic nu se cere de la Google până când vizitatorul apasă. */
+document.addEventListener('DOMContentLoaded', () => {
+    const ask = document.querySelector('.map-ask');
+    if (!ask) return;
+    ask.querySelector('.map-show').addEventListener('click', () => {
+        const map = document.createElement('iframe');
+        map.src = ask.dataset.map;
+        map.title = ask.dataset.title;
+        map.width = 400;
+        map.height = 300;
+        map.style.border = '0';
+        map.allowFullscreen = true;
+        map.referrerPolicy = 'no-referrer-when-downgrade';
+        ask.replaceWith(map);
+        map.focus();
+    });
+});
