@@ -27,3 +27,19 @@ button.hamburger { font: inherit; color: inherit; }
 @media (min-width: 769px) and (max-width: 900px) {
     .navbar ul { padding-right: 110px; }
 }
+
+/* The Team: pozele de grup de sus, la Voluntari */
+.group-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; max-width: 1220px; margin: 0 auto 60px; position: relative; z-index: 2; }
+.group-photos figure { margin: 0; background: #18181b; border-radius: 25px; overflow: hidden; }
+.group-photos img { display: block; width: 100%; height: auto; }
+.group-photos figcaption { padding: 18px; text-align: center; font-size: 1.1rem; font-weight: 600; color: #f0f0f0; }
+@media (max-width: 768px) { .group-photos { grid-template-columns: 1fr; gap: 30px; margin-bottom: 40px; } }
+
+/* PROVIZORIU: steluta de pe cardurile cu citat inventat. De scos inainte de lansare. */
+.draft-star { position: absolute; top: 10px; right: 14px; z-index: 5; width: 34px; height: 34px; border-radius: 50%; background: #18181b; color: #ffb703; font-size: 1.8rem; font-weight: 700; line-height: 46px; text-align: center; }
+
+/* Elemente adăugate de phone.js, folosite doar pe telefon (aspectul lor este în phone.css) */
+@media (min-width: 769px) {
+    .next-page, .team-hint, .story-toggle, .timeline-title, .timeline-hint { display: none; }
+    .story-collapsed .story-more { display: inline; }
+}
