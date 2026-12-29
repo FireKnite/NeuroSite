@@ -111,6 +111,8 @@ body.page-enter > main, body.page-enter > .header { animation: page-enter 0.45s 
 .timeline-content p { margin: 6px 0 !important; padding: 7px 12px !important; border-radius: 14px !important; font-size: 0.86rem !important; line-height: 1.35; }
 .timeline-container.is-pinned .timeline { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 56px; touch-action: pan-y pinch-zoom; }
 .timeline-container.is-pinned .timeline-track { will-change: transform; }
+.timeline-container:not(.is-pinned) .timeline { scroll-snap-type: x mandatory; }
+.timeline-segment { scroll-snap-align: center; }
 @media (max-height: 600px) {
     .timeline-content img { height: 54px; }
     .timeline-content p { font-size: 0.78rem !important; padding: 5px 10px !important; margin: 4px 0 !important; }

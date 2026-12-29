@@ -182,6 +182,7 @@
             const needed = [...pin.children].reduce((sum, child) => sum + child.offsetHeight, 0) + 64;
             pinned = phone.matches && needed <= pin.clientHeight;
             box.classList.toggle('is-pinned', pinned);
+            pin.querySelector('.timeline-hint').textContent = pinned ? say('Derulează sau glisează', 'Scroll or swipe') : say('Glisează', 'Swipe');
             if (!pinned) { box.style.height = ''; track.style.transform = ''; return; }
             pin.scrollLeft = 0;
             extra = Math.max(0, track.offsetWidth - pin.clientWidth);
