@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="ro" translate="no">
 <head>
     <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neurobotix - Sponsors</title>
     <meta name="description" content="Sponsorii echipei de robotică Neurobotix și cum poți susține echipa.">
@@ -13,8 +14,14 @@
     <script defer src="../../Shared/orbit.js"></script>
     <link rel="stylesheet" href="../../Shared/common.css">
     <link rel="stylesheet" href="../../Shared/phone.css" media="(max-width: 768px)">
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="../../Shared/paging.css">
+    <link rel="stylesheet" href="../../Shared/viewer.css">
     <script defer src="../../Shared/common.js"></script>
-    <script defer src="../../Shared/phone.js"></script>
+    <!-- paging.js rămâne ultimul: pagina se arată abia după el -->
+    <script defer blocking="render" src="../../Shared/viewer.js"></script>
+    <script defer blocking="render" src="../../Shared/phone.js"></script>
+    <script defer blocking="render" src="../../Shared/paging.js"></script>
 </head>
 <body>
     <div id="particles"></div>
@@ -61,7 +68,6 @@
         </div>
         <button class="nx-pause" type="button" data-pause="Oprește mișcarea" data-play="Pornește mișcarea" hidden>Oprește mișcarea</button>
         <h2 class="nx-heading">Vizibilitatea sponsorilor noștri</h2>
-        <p class="nx-text">Câteva momente în care sponsorii au fost alături de noi, la vedere.</p>
         <div class="nx-gallery">
             <figure><img src="../../images/Home/istanbul.webp" alt="La Istanbul Premier Event, cu panoul sponsorilor" loading="lazy"><figcaption>La Istanbul Premier Event, cu panoul sponsorilor</figcaption></figure>
             <figure><img src="../../images/Sponsors/panou-istanbul.webp" alt="Panoul cu sponsorii noștri, de aproape" loading="lazy"><figcaption>Panoul cu sponsorii noștri, de aproape</figcaption></figure>

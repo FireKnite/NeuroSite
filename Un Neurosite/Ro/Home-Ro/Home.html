@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="ro" translate="no">
 <head>
     <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neurobotix - Home</title>
     <meta name="description" content="Neurobotix, echipă de robotică FTC de la Colegiul Național „Mihai Viteazul” din București, fondată în 2019.">
@@ -16,8 +17,14 @@
    
     <link rel="stylesheet" href="../../Shared/common.css">
     <link rel="stylesheet" href="../../Shared/phone.css" media="(max-width: 768px)">
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="../../Shared/paging.css">
+    <link rel="stylesheet" href="../../Shared/viewer.css">
     <script defer src="../../Shared/common.js"></script>
-    <script defer src="../../Shared/phone.js"></script>
+    <script defer src="../../Shared/fundraiser.js"></script>
+    <script defer blocking="render" src="../../Shared/viewer.js"></script>
+    <script defer blocking="render" src="../../Shared/phone.js"></script>
+    <script defer blocking="render" src="../../Shared/paging.js"></script>
 </head>
 <body class="home-page">
     <div id="particles"></div>
@@ -52,7 +59,7 @@
     
     <main class="nx">
         <h1 class="nx-motto nx-float">"We work for a cause, not for the applause."</h1>
-        <p class="nx-intro">Echipă de robotică FTC din București, din 2019.</p>
+        <p class="nx-intro">Echipa de robotică din Colegiul Național „Mihai Viteazul”, București</p>
         <!-- Locul pentru robotul BIOBUZZ: înlocuiește imaginea de mai jos când există o poză sau o animație. -->
         <div>
             <div class="nx-season nx-float" style="--d: -2.5s">
@@ -61,10 +68,32 @@
             </div>
         </div>
         <div class="nx-support">
-            <p>Contribuie la viitorul echipei noastre.</p>
-            <a class="nx-button" href="../Sponors-Ro/Sponsors.html">Susține echipa</a>
+            <p>Contribuiți la viitorul echipei noastre.</p>
+            <a class="nx-button" href="../Sponors-Ro/Sponsors.html">Susțineți echipa</a>
         </div>
+        <!-- Sumele se schimbă în Shared/fundraiser.js -->
+        <section class="fund" data-fund aria-labelledby="fund-title">
+            <!-- Când există poza cu CNC-ul, pune-o în images/Home și înlocuiește conținutul acestui figure cu:
+                 <img src="../../images/Home/cnc.webp" alt="CNC-ul pentru care strângem bani" data-photo="CNC-ul pentru care strângem bani" loading="lazy"> -->
+            <figure class="fund-photo"><figcaption>Fotografie CNC · în curând</figcaption></figure>
+            <div class="fund-body">
+                <h2 id="fund-title">Un CNC pentru educația prin robotică</h2>
+                <p>Dorim un CNC cu care toți elevii liceului nostru și toți tinerii pasionați să își transforme ideile în piese reale. Vă mulțumim pentru sprijin!</p>
+                <div class="fund-data">
+                    <div class="fund-ring">
+                        <div class="fund-middle" aria-live="polite"><strong class="fund-big"></strong><span class="fund-small"></span></div>
+                    </div>
+                    <dl class="fund-list">
+                        <div class="fund-main"><dt>Strâns până acum</dt><dd data-fund-raised></dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
         <div class="nx-links">
+            <a class="nx-link" href="../Sponors-Ro/Sponsors.html">
+                <img src="../../images/Home/istanbul.webp" alt="" loading="lazy">
+                <div><h2>Sponsors</h2><p>Cei care ne-au fost alături</p></div>
+            </a>
             <a class="nx-link" href="../OurStory-Ro/OurStory.html">
                 <img src="../../images/Home/echipa.webp" alt="" loading="lazy">
                 <div><h2>Our Story</h2><p>Cum am ajuns aici, sezon cu sezon</p></div>
@@ -72,10 +101,6 @@
             <a class="nx-link" href="../Events-Ro/Events.html">
                 <img src="../../images/Home/evenimente.webp" alt="" loading="lazy">
                 <div><h2>Events</h2><p>Ce facem pentru comunitate</p></div>
-            </a>
-            <a class="nx-link" href="../Sponors-Ro/Sponsors.html">
-                <img src="../../images/Home/istanbul.webp" alt="" loading="lazy">
-                <div><h2>Sponsors</h2><p>Cei care ne-au fost alături</p></div>
             </a>
         </div>
     </main>

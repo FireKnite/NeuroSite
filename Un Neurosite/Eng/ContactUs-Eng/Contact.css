@@ -146,15 +146,15 @@ body {
 }
 
 .map-container {
-    margin-top: 20px;
+    margin-top: 0;
 }
 
 .map-container iframe {
     border-radius: 15px;
     box-shadow: 0 8px 32px rgba(80, 0, 120, 0.2);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: block;
     width: 100%;
-    max-width: 400px;
 }
 
 .map-container iframe:hover {
@@ -167,7 +167,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 25px;
-    margin-top: 20px;
+    margin-top: 0;
 }
 
 .form-group {

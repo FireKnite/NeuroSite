@@ -1,0 +1,63 @@
+/* Trecerea între pagini când derulezi dincolo de capăt (Shared/paging.js). */
+
+/* banda de sub subsol: ce pagină urmează */
+.next-page {
+    display: block; position: relative; overflow: hidden; padding: 26px 20px calc(30px + env(safe-area-inset-bottom, 0px)); text-align: center; text-decoration: none;
+    background: #0b0613; border-top: 1px solid rgba(147, 112, 219, 0.35); color: #fff; font-family: 'Poppins', sans-serif;
+}
+.next-page small, .prev-page small { display: block; font-size: 0.8rem; color: #b3a9c4; }
+.next-page strong { display: block; margin: 2px 0 12px; font-size: 1.5rem; font-weight: 700; }
+.next-page i, .prev-page i { display: block; width: 120px; height: 4px; margin: 0 auto; border-radius: 4px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+.next-page i::before, .prev-page i::before { content: ''; display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #8a2be2, #ffa500); transform: scaleX(var(--pull, 0)); transform-origin: left; }
+.next-page.ready strong, .prev-page.ready strong { color: #ffa500; }
+.next-page:focus-visible { outline: 3px solid #ffa500; outline-offset: -3px; }
+
+/* eticheta de sus: apare doar cât tragi spre pagina anterioară */
+.prev-page {
+    position: fixed; top: 84px; left: 50%; z-index: 1600; padding: 8px 22px 12px; border-radius: 16px; text-align: center; font-family: 'Poppins', sans-serif; color: #fff;
+    background: #0b0613; border: 1px solid rgba(147, 112, 219, 0.5); pointer-events: none; opacity: 0; transform: translate(-50%, -24px); transition: opacity 0.18s, transform 0.18s;
+}
+.prev-page strong { display: block; margin: 0 0 6px; font-size: 1.1rem; font-weight: 700; }
+.prev-page.pulling { opacity: 1; transform: translate(-50%, 0); }
+
+/* la capătul de sus, tragerea duce la pagina anterioară, nu reîncarcă pagina */
+html.has-prev { overscroll-behavior-y: contain; }
+
+/* ramele cu celelalte pagini, pregătite ascuns; „in” = pagina curentă */
+.page-preview { position: fixed; inset: 0; z-index: 3000; background: #000; visibility: hidden; }
+.page-preview iframe { display: block; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.page-preview.in { visibility: visible; }
+.page-preview.in:not(.moving) iframe { pointer-events: auto; }
+.page-preview.moving { z-index: 3001; will-change: transform; }
+html.nx-covered { overflow: hidden; overscroll-behavior: none; }
+/* bara de derulare a ramei apare doar când e pagina curentă, în locul celei a gazdei */
+html.framed.nx-idle { scrollbar-width: none; }
+html.nx-idle *, html.nx-idle *::before, html.nx-idle *::after { animation-play-state: paused !important; }
+.arrived .team-card { animation-duration: 0s; animation-delay: 0s !important; }
+
+/* Pagina veche rămâne pe ecran până când cea nouă e gata. Butoanele de sus stau pe loc. */
+/* (@view-transition este scris direct în fiecare pagină, ca să fie citit imediat) */
+.hamburger { view-transition-name: nx-menu; }
+.lang-btn { view-transition-name: nx-lang; }
+::view-transition { background: #000; }
+::view-transition-old(root) { animation: nx-fade 0.18s ease-out both; mix-blend-mode: normal; z-index: 1; }
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html:active-view-transition-type(nx-next)::view-transition-old(root) { animation: nx-to-top 0.4s cubic-bezier(0.3, 0, 0.15, 1) both; }
+html:active-view-transition-type(nx-next)::view-transition-new(root) { animation: nx-from-bottom 0.4s cubic-bezier(0.3, 0, 0.15, 1) both; }
+html:active-view-transition-type(nx-prev)::view-transition-old(root) { animation: nx-to-bottom 0.4s cubic-bezier(0.3, 0, 0.15, 1) both; }
+html:active-view-transition-type(nx-prev)::view-transition-new(root) { animation: nx-from-top 0.4s cubic-bezier(0.3, 0, 0.15, 1) both; }
+@keyframes nx-fade { to { opacity: 0; } }
+@keyframes nx-to-top { to { transform: translateY(-100%); } }
+@keyframes nx-from-bottom { from { transform: translateY(100%); } }
+@keyframes nx-to-bottom { to { transform: translateY(100%); } }
+@keyframes nx-from-top { from { transform: translateY(-100%); } }
+
+@media (max-width: 768px) {
+    .prev-page { top: 14px; padding: 5px 14px 8px; }
+    .prev-page small { font-size: 0.7rem; }
+    .prev-page strong { margin-bottom: 4px; font-size: 0.95rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .prev-page { transition: none; }
+    ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

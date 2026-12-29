@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="ro" translate="no">
 <head>
     <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neurobotix - Our Story</title>
     <meta name="description" content="Povestea echipei Neurobotix: cine suntem și ce am realizat în fiecare sezon FIRST Tech Challenge.">
@@ -15,8 +16,14 @@
    
     <link rel="stylesheet" href="../../Shared/common.css">
     <link rel="stylesheet" href="../../Shared/phone.css" media="(max-width: 768px)">
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="../../Shared/paging.css">
+    <link rel="stylesheet" href="../../Shared/viewer.css">
     <script defer src="../../Shared/common.js"></script>
-    <script defer src="../../Shared/phone.js"></script>
+    <!-- paging.js rămâne ultimul: pagina se arată abia după el -->
+    <script defer blocking="render" src="../../Shared/viewer.js"></script>
+    <script defer blocking="render" src="../../Shared/phone.js"></script>
+    <script defer blocking="render" src="../../Shared/paging.js"></script>
 </head>
 <body class="home-page">
     <div id="particles"></div>
@@ -58,8 +65,8 @@
                 </p>
         
                 <div class="image-row">
-                    <img src="../../images/Home/echipa.webp" alt="Echipa Neurobotix 1">
-                    <img src="../../images/Home/istanbul.webp" alt="Echipa Neurobotix 2">
+                    <img src="../../images/Home/echipa.webp" alt="Echipa Neurobotix" data-photo="Echipa Neurobotix">
+                    <img src="../../images/Home/istanbul.webp" alt="Echipa Neurobotix la Istanbul Premier Event" data-photo="La Istanbul Premier Event">
                 </div>
             </div>
         </div>
@@ -113,7 +120,7 @@
         <section class="timeline-container">
             <div class="timeline">
             <div class="timeline-track">
-                <div class="timeline-segment" style="margin-top: 0;">
+                <div class="timeline-segment">
                     <div class="timeline-item left">
                         <div class="timeline-dot" style="background: #ffd000; box-shadow: 0 0 15px rgba(255, 208, 0, 0.7);"></div>
                         <div class="timeline-content" style="background: linear-gradient(135deg, rgba(255, 208, 0, 0.3), rgba(0, 0, 0, 0.4));">
@@ -124,7 +131,7 @@
                     </div>
                 </div>
                 
-                <div class="timeline-segment" style="margin-top: 150px;">
+                <div class="timeline-segment has-cad">
                     <div class="timeline-item right">
                         <div class="timeline-dot" style="background: rgba(0, 80, 85, 1); box-shadow: 0 0 15px rgba(0, 80, 85, 0.7);"></div>
                         <div class="timeline-content" style="background: linear-gradient(135deg, rgba(0, 80, 85, 0.651), rgba(0, 0, 0, 1));">
@@ -136,10 +143,17 @@
                             <p style="color: #ffffff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.6); font-size: 18px; font-weight: 500; background: rgba(0, 80, 85, 0.2); padding: 8px 15px; border-radius: 25px; border: 1px solid rgba(0, 80, 85, 0.3);">🏆 Design Award - Locul 1 </p>
 
                         </div>
+                        <!-- Căsuțe provizorii pentru animațiile CAD. Când sunt gata, înlocuiește conținutul unui figure cu:
+                             <video src="../../images/CAD/nume.mp4" poster="../../images/CAD/nume.jpg" data-photo="textul de sub clip" autoplay muted loop playsinline></video> -->
+                        <div class="cad-set" role="group" aria-label="Animații CAD Decode">
+                            <figure class="cad-box"><i class="fas fa-cube" aria-hidden="true"></i><figcaption>CAD robot 1 · în pregătire</figcaption></figure>
+                            <figure class="cad-box"><i class="fas fa-cube" aria-hidden="true"></i><figcaption>CAD robot 2 · în pregătire</figcaption></figure>
+                            <figure class="cad-box"><i class="fas fa-cube" aria-hidden="true"></i><figcaption>CAD robot 3 · în pregătire</figcaption></figure>
+                        </div>
                     </div>
                 </div>
                 
-                <div class="timeline-segment" style="margin-top: 150px;">
+                <div class="timeline-segment has-cad">
                     <div class="timeline-item left">
                         <div class="timeline-dot" style="background:blue; box-shadow: 0 0 15px rgba(0, 0, 255, 0.7) ;"> </div>
                         <div class="timeline-content" style="background: linear-gradient(135deg, rgba(0, 255, 191, 0.651), rgba(0, 68, 255, 0.349));"> 
@@ -147,10 +161,17 @@
                                 <h3 style="color: #ffffff; text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 40px rgba(0, 140, 255, 0.6); font-weight: 700; font-size: 28px; margin-bottom: 15px;">Into The Deep (2024-2025)</h3>
                                 <p style="color: #ffffff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.6); font-size: 18px; font-weight: 500; background: rgba(0, 140, 255, 0.2); padding: 8px 15px; border-radius: 25px; border: 1px solid rgba(0, 140, 255, 0.3);">🏆 Locul 1 la Demo-ul Brobotix</p>
                         </div>
+                        <!-- Căsuțe provizorii pentru animațiile CAD. Când sunt gata, înlocuiește conținutul unui figure cu:
+                             <video src="../../images/CAD/nume.mp4" poster="../../images/CAD/nume.jpg" data-photo="textul de sub clip" autoplay muted loop playsinline></video> -->
+                        <div class="cad-set" role="group" aria-label="Animații CAD Into The Deep">
+                            <figure class="cad-box"><i class="fas fa-cube" aria-hidden="true"></i><figcaption>CAD robot 1 · în pregătire</figcaption></figure>
+                            <figure class="cad-box"><i class="fas fa-cube" aria-hidden="true"></i><figcaption>CAD robot 2 · în pregătire</figcaption></figure>
+                            <figure class="cad-box"><i class="fas fa-cube" aria-hidden="true"></i><figcaption>CAD robot 3 · în pregătire</figcaption></figure>
+                        </div>
                     </div>
                 </div>
                 
-                <div class="timeline-segment" style="margin-top: 150px;">
+                <div class="timeline-segment half">
                     <div class="timeline-item right">
                         <div class="timeline-dot" style="background: #9370db; box-shadow: 0 0 15px rgba(147, 112, 219, 0.7);"></div>
                         <div class="timeline-content" style="background: linear-gradient(135deg, rgba(147, 112, 219, 0.3), rgba(138, 43, 226, 0.4));">
@@ -162,7 +183,7 @@
                     </div>
                 </div>
                 
-                <div class="timeline-segment" style="margin-top: 150px;">
+                <div class="timeline-segment half phone-skip">
                     <div class="timeline-item left">
                         <div class="timeline-dot" style="background: #68c3e2; box-shadow: 0 0 15px rgba(104, 195, 226, 0.7);"></div>
                         <div class="timeline-content" style="background: linear-gradient(135deg, rgba(104, 195, 226, 0.75), rgba(20, 80, 110, 0.6));">
@@ -173,7 +194,7 @@
                     </div>
                 </div>
 
-                <div class="timeline-segment" style="margin-top: 150px;">
+                <div class="timeline-segment half">
                     <div class="timeline-item right">
                         <div class="timeline-dot" style="background: #ffa500; box-shadow: 0 0 15px rgba(255, 165, 0, 0.7);"></div>
                         <div class="timeline-content" style="background: linear-gradient(135deg, rgba(255, 165, 0, 0.3), rgba(192, 192, 192, 0.4));">
@@ -186,7 +207,7 @@
                     </div>
                 </div>
                 
-                <div class="timeline-segment" style="margin-top: 150px;">
+                <div class="timeline-segment half phone-skip">
                     <div class="timeline-item left">
                         <div class="timeline-dot" style="background: #ff0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);"></div>
                         <div class="timeline-content" style="background: linear-gradient(135deg, rgba(255, 0, 0, 0.3), rgba(0, 0, 0, 0.4));">

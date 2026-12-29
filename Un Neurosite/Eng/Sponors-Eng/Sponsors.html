@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
     <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neurobotix - Sponsors</title>
     <meta name="description" content="The sponsors of the Neurobotix robotics team and how you can support us.">
@@ -13,8 +14,14 @@
     <script defer src="../../Shared/orbit.js"></script>
     <link rel="stylesheet" href="../../Shared/common.css">
     <link rel="stylesheet" href="../../Shared/phone.css" media="(max-width: 768px)">
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="../../Shared/paging.css">
+    <link rel="stylesheet" href="../../Shared/viewer.css">
     <script defer src="../../Shared/common.js"></script>
-    <script defer src="../../Shared/phone.js"></script>
+    <!-- paging.js rămâne ultimul: pagina se arată abia după el -->
+    <script defer blocking="render" src="../../Shared/viewer.js"></script>
+    <script defer blocking="render" src="../../Shared/phone.js"></script>
+    <script defer blocking="render" src="../../Shared/paging.js"></script>
 </head>
 <body>
     <div id="particles"></div>
@@ -61,7 +68,6 @@
         </div>
         <button class="nx-pause" type="button" data-pause="Pause motion" data-play="Resume motion" hidden>Pause motion</button>
         <h2 class="nx-heading">How our sponsors were seen</h2>
-        <p class="nx-text">A few moments when our sponsors were there with us, in plain sight.</p>
         <div class="nx-gallery">
             <figure><img src="../../images/Home/istanbul.webp" alt="At the Istanbul Premier Event, with our sponsor board" loading="lazy"><figcaption>At the Istanbul Premier Event, with our sponsor board</figcaption></figure>
             <figure><img src="../../images/Sponsors/panou-istanbul.webp" alt="A closer look at our sponsor board" loading="lazy"><figcaption>A closer look at our sponsor board</figcaption></figure>

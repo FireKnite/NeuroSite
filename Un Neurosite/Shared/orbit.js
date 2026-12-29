@@ -15,9 +15,10 @@
         const narrow = width < 700;
         const n = sizes.length;
         const bodies = sizes.map((size, i) => {
-            const a = (width - size.w) / 2, b = (height - size.h) / 2;
-            const inner = !narrow && i % 2 === 0;     // jumătate pe orbite apropiate, jumătate pe orbite largi
-            const rho = narrow ? 0.98 + 0.02 * rand(i + 1) : inner ? 0.62 + 0.07 * rand(i + 1) : 0.92 + 0.08 * rand(i + 1);
+            // Pe telefon orbita e mai lată decât ecranul: logo-urile ies pe o parte și revin, deci încap mai multe.
+            const a = narrow ? width / 2 + size.w * 0.75 : (width - size.w) / 2, b = (height - size.h) / 2;
+            const inner = i % 2 === 0;     // jumătate pe orbite apropiate, jumătate pe orbite largi
+            const rho = narrow ? (inner ? 0.62 + 0.04 * rand(i + 1) : 0.96 + 0.04 * rand(i + 1)) : inner ? 0.62 + 0.07 * rand(i + 1) : 0.92 + 0.08 * rand(i + 1);
             const angle = (i + (rand(i + 40) - 0.5) * 0.5) / n * Math.PI * 2;
             return { ...size, a, b, rho, phase: rand(i + 80) * 6.28, x: Math.cos(angle) * a * rho, y: Math.sin(angle) * b * rho, vx: 0, vy: 0 };
         });
@@ -63,7 +64,7 @@
 
     if (typeof module !== 'undefined') { module.exports = { createOrbit }; return; }
 
-    root.addEventListener('load', () => {
+    document.addEventListener('DOMContentLoaded', () => {
         const area = document.querySelector('.nx-ring');
         if (!area) return;
         const items = [...area.querySelectorAll('.nx-body')];
@@ -100,7 +101,7 @@
             // Încetinește lin când ții mouse-ul pe un logo; mai lent dacă animațiile sunt oprite în sistem.
             const goal = paused ? 0 : (hovered ? 0.15 : 1) * (calm.matches ? 0.6 : 1);
             pace += (goal - pace) * Math.min(1, dt * 3);
-            if (visible && pace > 0.002) {
+            if (visible && pace > 0.002 && !document.documentElement.classList.contains('nx-idle')) {
                 // Pași mici și egali, ca logo-urile să nu se suprapună pe telefoanele mai lente
                 const total = dt * pace, parts = Math.max(1, Math.ceil(total * 60));
                 for (let i = 0; i < parts; i++) orbit.step(total / parts);

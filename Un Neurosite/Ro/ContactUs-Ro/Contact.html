@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="ro" translate="no">
 <head>
     <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neurobotix - Contact</title>
     <meta name="description" content="Contactează echipa de robotică Neurobotix din București.">
@@ -12,8 +13,11 @@
     <script defer src="Contact.js"></script>
     <link rel="stylesheet" href="../../Shared/common.css">
     <link rel="stylesheet" href="../../Shared/phone.css" media="(max-width: 768px)">
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="../../Shared/paging.css">
     <script defer src="../../Shared/common.js"></script>
-    <script defer src="../../Shared/phone.js"></script>
+    <script defer blocking="render" src="../../Shared/phone.js"></script>
+    <script defer blocking="render" src="../../Shared/paging.js"></script>
 </head>
 <body class="contact-page">
     <div id="particles"></div>
@@ -54,22 +58,7 @@
                         <i class="fas fa-envelope"></i>
                         <span>neurobotix@cnmv.ro</span>
                     </div>
-                    <div class="contact-item">
-                        <i class="fas fa-school"></i>
-                        <span>Colegiul Național „Mihai Viteazul”, București</span>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Bulevardul Pache Protopopescu 62, București</span>
-                    </div>
                 </div>
-                
-                <div class="map-container">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2848.695017468659!2d26.122550876678076!3d44.439417901226726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff2ddb84534b%3A0x876cf63f515f022e!2sColegiul%20Na%C8%9Bional%20%22Mihai%20Viteazul%22!5e0!3m2!1sen!2sro!4v1716576050066!5m2!1sen!2sro" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-            </div>
-
-            <div class="contact-right">
                 <form class="contact-form" id="contactForm">
                     <div class="form-group">
                         <input type="text" id="name" name="name" placeholder="Nume" required>
@@ -86,6 +75,22 @@
                     </div>
                     <button type="submit" class="submit-btn">Trimite</button>
                 </form>
+            </div>
+
+            <div class="contact-right">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-school"></i>
+                        <span>Colegiul Național „Mihai Viteazul”, București</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Bulevardul Pache Protopopescu 62, București</span>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2848.695017468659!2d26.122550876678076!3d44.439417901226726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b1ff2ddb84534b%3A0x876cf63f515f022e!2sColegiul%20Na%C8%9Bional%20%22Mihai%20Viteazul%22!5e0!3m2!1sen!2sro!4v1716576050066!5m2!1sen!2sro" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
             </div>
         </div>
     </main>

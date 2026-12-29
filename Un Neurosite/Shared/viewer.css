@@ -1,0 +1,40 @@
+/* Pozele mărite (Shared/viewer.js). */
+.zoomable { cursor: zoom-in !important; }
+.zoomable:focus-visible { outline: 3px solid #ffa500; outline-offset: -3px; }
+.viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(0, 0, 0, 0.93); color: #fff; overflow: hidden; touch-action: pinch-zoom; }
+.viewer:focus { outline: none; }
+.viewer::backdrop { background: transparent; }
+.viewer[open] { animation: viewer-in 0.2s ease-out; }
+.viewer[open] figure > :first-child { animation: viewer-grow 0.24s cubic-bezier(0.2, 0.8, 0.3, 1); }
+@keyframes viewer-in { from { opacity: 0; } }
+@keyframes viewer-grow { from { transform: scale(0.9); } }
+.viewer figure { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 100%; height: 100%; margin: 0; padding: 72px 90px 28px; }
+.viewer figure img, .viewer figure video { min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; user-select: none; -webkit-user-select: none; }
+.viewer figcaption { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; max-width: 760px; text-align: center; font-size: 1.05rem; line-height: 1.45; }
+.viewer figcaption strong { font-size: 1.35rem; font-weight: 700; }
+.viewer figcaption b { font-weight: 400; }
+.viewer figcaption span { color: #a78bfa; }
+.viewer figcaption em { margin-top: 4px; color: #e0e0e0; }
+.viewer figcaption small { margin-top: 4px; font-size: 0.8rem; color: #b3a9c4; }
+.viewer button { position: absolute; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%; background: rgba(24, 24, 27, 0.8); color: #fff; font-size: 1.15rem; cursor: pointer; }
+.viewer button[hidden], .viewer figure [hidden] { display: none; }
+.viewer button:hover { background: #8a2be2; }
+.viewer button:focus-visible { outline: 3px solid #ffa500; outline-offset: 2px; }
+.viewer-close { top: 14px; right: 18px; }
+.viewer-prev { left: 20px; top: calc(50% - 24px); }
+.viewer-next { right: 20px; top: calc(50% - 24px); }
+@media (max-width: 768px) {
+    .viewer figure { padding: 70px 10px calc(24px + env(safe-area-inset-bottom, 0px)); gap: 12px; }
+    .viewer figcaption { padding: 0 8px; font-size: 0.95rem; }
+    .viewer figcaption strong { font-size: 1.2rem; }
+}
+/* pe ecrane tactile se glisează cu degetul, fără săgeți */
+@media (max-width: 768px), (hover: none) { .viewer .viewer-prev, .viewer .viewer-next { display: none; } }
+/* telefon culcat: textul lângă poză, ca poza să fie cât mai mare */
+@media (max-height: 480px) {
+    .viewer figure { flex-direction: row; padding: 12px 64px 12px 16px; gap: 18px; }
+    .viewer figure img, .viewer figure video { max-width: 68%; }
+    .viewer figcaption { flex: 0 1 auto; font-size: 0.85rem; }
+    .viewer-close { top: 10px; right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .viewer[open], .viewer[open] figure > :first-child { animation: none; } }

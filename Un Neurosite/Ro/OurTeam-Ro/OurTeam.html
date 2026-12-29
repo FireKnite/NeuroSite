@@ -1,18 +1,26 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="ro" translate="no">
 <head>
     <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neurobotix - Our Team</title>
     <meta name="description" content="Membrii, voluntarii, mentorii și alumnii echipei de robotică Neurobotix.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="../../Shared/fonts/Quantum.otf" as="font" type="font/otf" crossorigin>
     <link rel="stylesheet" href="OurTeam+navbar+particles(dynamic)+fotter.css">
     <script defer src="OurTeam+navbar+particles(dynamic).js"></script>
     <link rel="stylesheet" href="../../Shared/common.css">
     <link rel="stylesheet" href="../../Shared/phone.css" media="(max-width: 768px)">
+    <style>@view-transition { navigation: auto; }</style>
+    <link rel="stylesheet" href="../../Shared/paging.css">
+    <link rel="stylesheet" href="../../Shared/viewer.css">
     <script defer src="../../Shared/common.js"></script>
-    <script defer src="../../Shared/phone.js"></script>
+    <!-- paging.js rămâne ultimul: pagina se arată abia după el -->
+    <script defer blocking="render" src="../../Shared/viewer.js"></script>
+    <script defer blocking="render" src="../../Shared/phone.js"></script>
+    <script defer blocking="render" src="../../Shared/paging.js"></script>
 </head>
 <body>
     <div id="particles"></div>
@@ -102,15 +110,28 @@
                         <p class="member-quote">"Fiecare eroare din cod este un indiciu spre soluție."</p>
                     </div>
                 </div>
-                <!-- Crina Tomuță -->
+                <!-- Octavian Dumitrică -->
                 <div class="team-card">
+                    <!-- CITAT-PROVIZORIU --><span class="draft-star" title="Citat provizoriu">*</span>
                     <div class="card-image-container">
-                        <img src="../../images/Team/Members/crina-tomuta.webp" loading="lazy" alt="Crina Tomuță" class="card-image">
+                        <img src="../../images/Team/Members/octavian-dumitrica.webp" loading="lazy" alt="Octavian Dumitrică" class="card-image">
                     </div>
                     <div class="card-content">
-                        <h3 class="member-name">Crina Tomuță</h3>
-                        <p class="member-role">Marketing</p>
-                        <p class="member-quote">"Un lider bun nu arată drumul doar prin vorbe, ci prin curaj, muncă și încredere."</p>
+                        <h3 class="member-name">Octavian Dumitrică</h3>
+                        <p class="member-role">Programare</p>
+                        <p class="member-quote">"Un cod clar valorează mai mult decât unul complicat."</p>
+                    </div>
+                </div>
+                <!-- Teodor Luca Savin -->
+                <div class="team-card">
+                    <!-- CITAT-PROVIZORIU --><span class="draft-star" title="Citat provizoriu">*</span>
+                    <div class="card-image-container">
+                        <img src="../../images/Team/Members/teodor-luca-savin.webp" loading="lazy" alt="Teodor Luca Savin" class="card-image">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="member-name">Teodor Luca Savin</h3>
+                        <p class="member-role">Inginerie &amp; CAD</p>
+                        <p class="member-quote">"Detaliile mici țin robotul întreg."</p>
                     </div>
                 </div>
                 <!-- Diana Huțanu -->
@@ -137,15 +158,16 @@
                         <p class="member-quote">"Ideile mici devin mari când le spui mai departe."</p>
                     </div>
                 </div>
-                <!-- Iustin Ivașcu -->
+                <!-- Eliza Becheru Dogaru -->
                 <div class="team-card">
+                    <!-- CITAT-PROVIZORIU --><span class="draft-star" title="Citat provizoriu">*</span>
                     <div class="card-image-container">
-                        <img src="../../images/Team/Members/iustin-ivascu.webp" loading="lazy" alt="Iustin Ivașcu" class="card-image">
+                        <img src="../../images/Team/Members/eliza-becheru-dogaru.webp" loading="lazy" alt="Eliza Becheru Dogaru" class="card-image">
                     </div>
                     <div class="card-content">
-                        <h3 class="member-name">Iustin Ivașcu</h3>
-                        <p class="member-role">Inginerie & CAD</p>
-                        <p class="member-quote">"În inginerie, limitele nu se acceptă; se măsoară, se înțeleg și se depășesc."</p>
+                        <h3 class="member-name">Eliza Becheru Dogaru</h3>
+                        <p class="member-role">Inginerie, CAD &amp; Randări</p>
+                        <p class="member-quote">"Orice mecanism complicat este format din piese simple."</p>
                     </div>
                 </div>
                 <!-- Flavian Chirilă -->
@@ -155,43 +177,8 @@
                     </div>
                     <div class="card-content">
                         <h3 class="member-name">Flavian Chirilă</h3>
-                        <p class="member-role">Inginerie & CAD</p>
-                        <p class="member-quote">"Folosind experiența mea pentru a susține dezvoltarea roboticii și a inspira următoarele generații de ingineri."</p>
-                    </div>
-                </div>
-                <!-- Octavian Dumitrică -->
-                <div class="team-card">
-                    <!-- CITAT-PROVIZORIU --><span class="draft-star" title="Citat provizoriu">*</span>
-                    <div class="card-image-container">
-                        <img src="../../images/Team/Members/octavian-dumitrica.webp" loading="lazy" alt="Octavian Dumitrică" class="card-image">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="member-name">Octavian Dumitrică</h3>
-                        <p class="member-role">Programare</p>
-                        <p class="member-quote">"Un cod clar valorează mai mult decât unul complicat."</p>
-                    </div>
-                </div>
-                <!-- George Borcea -->
-                <div class="team-card">
-                    <div class="card-image-container">
-                        <img src="../../images/Team/Members/george-borcea.webp" loading="lazy" alt="George Borcea" class="card-image">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="member-name">George Borcea</h3>
-                        <p class="member-role">Inginerie & CAD</p>
-                        <p class="member-quote">"Împărtășind cunoștințe și pasiune, construim viitorul roboticii împreună."</p>
-                    </div>
-                </div>
-                <!-- Eliza Becheru Dogaru -->
-                <div class="team-card">
-                    <!-- CITAT-PROVIZORIU --><span class="draft-star" title="Citat provizoriu">*</span>
-                    <div class="card-image-container">
-                        <img src="../../images/Team/Members/eliza-becheru-dogaru.webp" loading="lazy" alt="Eliza Becheru Dogaru" class="card-image">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="member-name">Eliza Becheru Dogaru</h3>
                         <p class="member-role">Inginerie</p>
-                        <p class="member-quote">"Orice mecanism complicat este format din piese simple."</p>
+                        <p class="member-quote">"Folosind experiența mea pentru a susține dezvoltarea roboticii și a inspira următoarele generații de ingineri."</p>
                     </div>
                 </div>
                 <!-- Alex Rachieru -->
@@ -206,18 +193,6 @@
                         <p class="member-quote">"Construiești, testezi, repari și o iei de la capăt, mai bine."</p>
                     </div>
                 </div>
-                <!-- Teodor Luca Savin -->
-                <div class="team-card">
-                    <!-- CITAT-PROVIZORIU --><span class="draft-star" title="Citat provizoriu">*</span>
-                    <div class="card-image-container">
-                        <img src="../../images/Team/Members/teodor-luca-savin.webp" loading="lazy" alt="Teodor Luca Savin" class="card-image">
-                    </div>
-                    <div class="card-content">
-                        <h3 class="member-name">Teodor Luca Savin</h3>
-                        <p class="member-role">Inginerie</p>
-                        <p class="member-quote">"Detaliile mici țin robotul întreg."</p>
-                    </div>
-                </div>
                 <!-- Radu Spanu -->
                 <div class="team-card">
                     <!-- CITAT-PROVIZORIU --><span class="draft-star" title="Citat provizoriu">*</span>
@@ -226,8 +201,30 @@
                     </div>
                     <div class="card-content">
                         <h3 class="member-name">Radu Spanu</h3>
-                        <p class="member-role">Inginerie</p>
+                        <p class="member-role">Inginerie, CAD &amp; Randări</p>
                         <p class="member-quote">"Prima variantă ne învață, următoarea câștigă."</p>
+                    </div>
+                </div>
+                <!-- Crina Tomuță -->
+                <div class="team-card">
+                    <div class="card-image-container">
+                        <img src="../../images/Team/Members/crina-tomuta.webp" loading="lazy" alt="Crina Tomuță" class="card-image">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="member-name">Crina Tomuță</h3>
+                        <p class="member-role">Marketing</p>
+                        <p class="member-quote">"Un lider bun nu arată drumul doar prin vorbe, ci prin curaj, muncă și încredere."</p>
+                    </div>
+                </div>
+                <!-- Iustin Ivașcu -->
+                <div class="team-card">
+                    <div class="card-image-container">
+                        <img src="../../images/Team/Members/iustin-ivascu.webp" loading="lazy" alt="Iustin Ivașcu" class="card-image">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="member-name">Iustin Ivașcu</h3>
+                        <p class="member-role">Inginerie, CAD &amp; Randări</p>
+                        <p class="member-quote">"În inginerie, limitele nu se acceptă; se măsoară, se înțeleg și se depășesc."</p>
                     </div>
                 </div>
                 <!-- Răzvan Moldovan -->
@@ -239,6 +236,17 @@
                         <h3 class="member-name">Răzvan Moldovan</h3>
                         <p class="member-role">Inginerie & Evenimente</p>
                         <p class="member-quote">"Cu fiecare proiect învățăm împreună să transformăm ideile în realizări concrete."</p>
+                    </div>
+                </div>
+                <!-- George Borcea -->
+                <div class="team-card">
+                    <div class="card-image-container">
+                        <img src="../../images/Team/Members/george-borcea.webp" loading="lazy" alt="George Borcea" class="card-image">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="member-name">George Borcea</h3>
+                        <p class="member-role">Inginerie</p>
+                        <p class="member-quote">"Împărtășind cunoștințe și pasiune, construim viitorul roboticii împreună."</p>
                     </div>
                 </div>
             </div>
@@ -264,7 +272,7 @@
                     </div>
                     <div class="card-content">
                         <h3 class="member-name">Vlad Ștefan Salavastru</h3>
-                        <p class="member-role">Inginerie & CAD</p>
+                        <p class="member-role">Inginerie</p>
                         <p class="member-quote">"Precizia nu este un detaliu; este diferența dintre o idee și o mașinărie care domină."</p>
                     </div>
                 </div>
@@ -290,15 +298,15 @@
                         <p class="member-quote">"În programare, fiecare problemă grea devine simplă când ai logică, răbdare și curaj."</p>
                     </div>
                 </div>
-                <!-- Eric Polgar -->
+                <!-- Teodora Lucanu -->
                 <div class="team-card">
                     <div class="card-image-container">
-                        <img src="../../images/Team/Volunteers/eric-polgar.webp" loading="lazy" alt="Eric Polgar" class="card-image">
+                        <img src="../../images/Team/Volunteers/teodora-lucanu.webp" loading="lazy" alt="Teodora Lucanu" class="card-image">
                     </div>
                     <div class="card-content">
-                        <h3 class="member-name">Eric Polgar</h3>
-                        <p class="member-role">Inginerie & CAD</p>
-                        <p class="member-quote">"Folosesc abilitățile mele pentru a susține educația în robotică și a inspira viitorii inventatori."</p>
+                        <h3 class="member-name">Teodora Lucanu</h3>
+                        <p class="member-role">Marketing & Evenimente</p>
+                        <p class="member-quote">"Fiecare eveniment reușit începe cu o idee bine organizată."</p>
                     </div>
                 </div>
                 <!-- Mihnea Pantea -->
@@ -312,15 +320,15 @@
                         <p class="member-quote">"Fiecare pas mic în robotică deschide un traseu mare pentru următoarea generație de inovatori."</p>
                     </div>
                 </div>
-                <!-- Teodora Lucanu -->
+                <!-- Eric Polgar -->
                 <div class="team-card">
                     <div class="card-image-container">
-                        <img src="../../images/Team/Volunteers/teodora-lucanu.webp" loading="lazy" alt="Teodora Lucanu" class="card-image">
+                        <img src="../../images/Team/Volunteers/eric-polgar.webp" loading="lazy" alt="Eric Polgar" class="card-image">
                     </div>
                     <div class="card-content">
-                        <h3 class="member-name">Teodora Lucanu</h3>
-                        <p class="member-role">Marketing & Evenimente</p>
-                        <p class="member-quote">"Fiecare eveniment reușit începe cu o idee bine organizată."</p>
+                        <h3 class="member-name">Eric Polgar</h3>
+                        <p class="member-role">Inginerie</p>
+                        <p class="member-quote">"Folosesc abilitățile mele pentru a susține educația în robotică și a inspira viitorii inventatori."</p>
                     </div>
                 </div>
                 <!-- Angelina Florea -->
@@ -394,6 +402,7 @@
                     </div>
                     <div class="card-content">
                         <h3 class="member-name">Ștefan Voicu</h3>
+                        <p class="member-role">Ex-Head of Engineering</p>
                         <p class="member-quote">"Orice este posibil dacă ai curaj și oameni de încredere în jur."</p>
                     </div>
                 </div>
@@ -404,6 +413,7 @@
                     </div>
                     <div class="card-content">
                         <h3 class="member-name">Andrei Davidescu</h3>
+                        <p class="member-role">Ex-Head of 3D Design</p>
                         <p class="member-quote">"Munca este puntea dintre dorințe și realizări."</p>
                     </div>
                 </div>
@@ -414,6 +424,7 @@
                     </div>
                     <div class="card-content">
                         <h3 class="member-name">Bogdan Buzgaru</h3>
+                        <p class="member-role">Ex-Head of Programming</p>
                         <p class="member-quote">"Codul bun începe cu răbdare și se termină cu soluții simple."</p>
                     </div>
                 </div>
@@ -424,6 +435,7 @@
                     </div>
                     <div class="card-content">
                         <h3 class="member-name">Radu Cătălin</h3>
+                        <p class="member-role">Ex-Inginerie &amp; CAD</p>
                         <p class="member-quote">"Un design bun începe cu precizie și se termină cu un robot mai puternic."</p>
                     </div>
                 </div>
@@ -434,6 +446,7 @@
                     </div>
                     <div class="card-content">
                         <h3 class="member-name">Karina Radulescu</h3>
+                        <p class="member-role">Ex-Marketing &amp; Grafică</p>
                         <p class="member-quote">"Creativitatea transformă ideile simple în povești care inspiră."</p>
                     </div>
                 </div>
@@ -444,6 +457,7 @@
                     </div>
                     <div class="card-content">
                         <h3 class="member-name">Teodora Burtoi</h3>
+                        <p class="member-role">Ex-Marketing &amp; Sponsorizări</p>
                         <p class="member-quote">"Ideile prind viață atunci când sunt comunicate cu pasiune."</p>
                     </div>
                 </div>
@@ -474,6 +488,7 @@
                     </div>
                     <div class="card-content">
                         <h3 class="member-name">Serban Vlasceanu</h3>
+                        <p class="member-role">Ex-Inginerie</p>
                         <p class="member-quote">"Prețul unui experiment nu se măsoară prin rezultat, ci prin lecțiile care ne pregătesc pentru următoarea provocare."</p>
                     </div>
                 </div>

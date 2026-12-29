@@ -32,20 +32,6 @@ body { overflow: visible; }
 .navbar ul li a:active { color: #ffa500; }
 html.menu-is-open { overflow: hidden; }
 
-/* ---------- Trecerea la pagina următoare ---------- */
-.next-page {
-    display: block; position: relative; overflow: hidden; padding: 26px 20px calc(30px + env(safe-area-inset-bottom, 0px)); text-align: center; text-decoration: none;
-    background: #0b0613; border-top: 1px solid rgba(147, 112, 219, 0.35); color: #fff; font-family: 'Poppins', sans-serif;
-}
-.next-page small { display: block; font-size: 0.8rem; color: #b3a9c4; }
-.next-page strong { display: block; margin: 2px 0 12px; font-size: 1.5rem; font-weight: 700; }
-.next-page i { display: block; width: 120px; height: 4px; margin: 0 auto; border-radius: 4px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
-.next-page i::before { content: ''; display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #8a2be2, #ffa500); transform: scaleX(var(--pull, 0)); transform-origin: left; }
-.next-page.ready strong { color: #ffa500; }
-body.page-leave > *:not(.navbar):not(#particles) { opacity: 0; translate: 0 -40px; transition: opacity 0.24s ease-in, translate 0.24s ease-in; }
-body.page-enter > main, body.page-enter > .header { animation: page-enter 0.45s ease-out; }
-@keyframes page-enter { from { opacity: 0; translate: 0 60px; } }
-
 /* ---------- The Team ---------- */
 .main-content { padding: 0 12px 30px; }
 .team-nav { position: sticky; top: 70px; z-index: 20; margin: 0 0 26px; }
@@ -54,8 +40,7 @@ body.page-enter > main, body.page-enter > .header { animation: page-enter 0.45s 
 .team-nav-link { width: 100%; padding: 9px 4px; border-radius: 12px; font-size: clamp(0.74rem, 3.6vw, 0.95rem); white-space: nowrap; }
 .team-nav-link:hover, .team-nav-link.active { transform: none; box-shadow: none; }
 .team-nav-link::before, .team-nav-link::after { border-radius: 12px; }
-.page-title { margin-bottom: 14px; font-size: 2rem; }
-.team-hint { margin: 0 0 18px; text-align: center; font-size: 0.85rem; color: #b3a9c4; }
+.page-title { margin-bottom: 20px; font-size: 2rem; line-height: 44px; height: 44px; }
 .group-photos { gap: 14px; margin-bottom: 22px; }
 .group-photos figure { border-radius: 16px; }
 .group-photos figcaption { padding: 10px; font-size: 0.9rem; }
@@ -68,13 +53,8 @@ body.page-enter > main, body.page-enter > .header { animation: page-enter 0.45s 
 .team-card .card-content { padding: 10px 8px 13px; }
 .team-card .member-name { margin-bottom: 2px; font-size: 0.98rem; line-height: 1.25; overflow-wrap: anywhere; }
 .team-card .member-role { font-size: 0.78rem; line-height: 1.3; }
-.team-card .member-quote {
-    position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; padding: 14px; margin: 0;
-    font-size: 0.84rem; line-height: 1.45; text-align: center; color: #fff; background: rgba(24, 10, 44, 0.95); border: 1px solid rgba(147, 112, 219, 0.6); border-radius: 16px;
-    opacity: 0; visibility: hidden; transition: opacity 0.22s, visibility 0s 0.22s;
-}
-.team-card.open .member-quote { opacity: 1; visibility: visible; transition: opacity 0.22s, visibility 0s; }
-.team-card:focus-visible { outline: 3px solid #ffa500; outline-offset: 2px; }
+/* citatul apare sub poza mărită (viewer.js) */
+.team-card .member-quote { display: none; }
 .draft-star { top: 6px; right: 6px; width: 26px; height: 26px; font-size: 1.4rem; line-height: 36px; }
 
 /* ---------- Our Story ---------- */
@@ -83,7 +63,7 @@ body.page-enter > main, body.page-enter > .header { animation: page-enter 0.45s 
 .text-image-container p { margin-bottom: 14px; line-height: 1.65; }
 .story-collapsed .story-more { display: none; }
 .story-toggle { display: block; margin: 0 auto 18px; padding: 10px 22px; border-radius: 12px; border: 1px solid rgba(147, 112, 219, 0.6); background: rgba(138, 43, 226, 0.18); color: #fff; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
-.story-toggle:focus-visible, .next-page:focus-visible { outline: 3px solid #ffa500; outline-offset: -3px; }
+.story-toggle:focus-visible { outline: 3px solid #ffa500; outline-offset: -3px; }
 .image-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .image-row img { height: 110px !important; object-fit: cover; border-radius: 12px; }
 .stats-section { margin: 0 auto; padding: 10px 16px 30px; }
@@ -101,7 +81,15 @@ body.page-enter > main, body.page-enter > .header { animation: page-enter 0.45s 
 .timeline-title { margin: 0 0 4px; padding: 0 20px; text-align: center; font-size: 1.5rem; font-weight: 700; color: #fff; }
 .timeline-hint { margin: 0 0 16px; text-align: center; font-size: 0.85rem; color: #b3a9c4; }
 .timeline-track { position: relative; display: flex; align-items: flex-start; gap: 16px; width: max-content; padding: 6px calc((100vw - var(--card)) / 2) 10px; }
-.timeline-track::before { content: ''; position: absolute; left: 50vw; right: 50vw; top: 14px; height: 4px; border-radius: 2px; opacity: 0.6; background: linear-gradient(90deg, #ffd000, #007a82, #3b5bff, #9370db, #68c3e2, #ffa500, #ff0000); }
+.timeline-track::before { content: ''; position: absolute; left: 50vw; right: 50vw; top: 14px; height: 4px; border-radius: 2px; opacity: 0.6; background: linear-gradient(90deg, #ffd000 0%, #007a82 17%, #3b5bff 50%, #9370db 83%, #ffa500 100%); }
+.timeline-segment.phone-skip { display: none; }
+.timeline-segment.has-cad { width: calc(var(--card) * 2 + 16px); }
+.has-cad .timeline-item.left, .has-cad .timeline-item.right { display: flex; align-items: flex-start; gap: 16px; }
+.has-cad .timeline-dot { left: calc(var(--card) / 2); }
+.has-cad .timeline-content, .has-cad .cad-set { flex: none; width: var(--card); }
+.cad-set { gap: 8px; }
+.cad-box figcaption { font-size: 0.74rem; }
+.cad-box i { font-size: 1.4rem; }
 .timeline-segment { flex: none; width: var(--card); margin-top: 0 !important; }
 .timeline-item.left, .timeline-item.right { display: block; margin: 0; padding: 38px 0 0; }
 .timeline-dot { top: 0; left: 50%; animation: none; }
@@ -112,7 +100,7 @@ body.page-enter > main, body.page-enter > .header { animation: page-enter 0.45s 
 .timeline-container.is-pinned .timeline { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 56px; touch-action: pan-y pinch-zoom; }
 .timeline-container.is-pinned .timeline-track { will-change: transform; }
 .timeline-container:not(.is-pinned) .timeline { scroll-snap-type: x mandatory; }
-.timeline-segment { scroll-snap-align: center; }
+.timeline-content, .cad-set { scroll-snap-align: center; }
 @media (max-height: 600px) {
     .timeline-content img { height: 54px; }
     .timeline-content p { font-size: 0.78rem !important; padding: 5px 10px !important; margin: 4px 0 !important; }
@@ -122,8 +110,6 @@ body.page-enter > main, body.page-enter > .header { animation: page-enter 0.45s 
 
 @media (prefers-reduced-motion: reduce) {
     .navbar ul, .navbar ul.active { transition: none; }
-    body.page-leave > * { transition: none !important; }
-    body.page-enter > main, body.page-enter > .header { animation: none; }
 }
 
 /* ---------- Subsol și mici potriviri ---------- */

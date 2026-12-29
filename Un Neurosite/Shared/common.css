@@ -40,6 +40,6 @@ button.hamburger { font: inherit; color: inherit; }
 
 /* Elemente adăugate de phone.js, folosite doar pe telefon (aspectul lor este în phone.css) */
 @media (min-width: 769px) {
-    .next-page, .team-hint, .story-toggle, .timeline-title, .timeline-hint { display: none; }
+    .story-toggle, .timeline-title, .timeline-hint { display: none; }
     .story-collapsed .story-more { display: inline; }
 }

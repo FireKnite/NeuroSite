@@ -33,6 +33,62 @@
 .nx-link:hover { transform: translateY(-6px); box-shadow: 0 10px 40px rgba(138, 43, 226, 0.45); }
 .nx-link:hover img { transform: scale(1.06); }
 
+/* Strângerea de fonduri (Shared/fundraiser.js) */
+.fund { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr); margin-bottom: 72px; text-align: left; border-radius: 24px; overflow: hidden; background: linear-gradient(150deg, #150b26, #0a0612 62%); border: 1px solid rgba(147, 112, 219, 0.28); }
+/* până la poză: o foaie tehnică, cu grilă și semne de colț */
+.fund-photo { position: relative; min-height: 100%; margin: 0; display: flex; align-items: flex-end; border-right: 1px solid rgba(147, 112, 219, 0.2);
+    background: radial-gradient(circle at 50% 46%, rgba(138, 43, 226, 0.26), transparent 62%), linear-gradient(rgba(147, 112, 219, 0.1) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, rgba(147, 112, 219, 0.1) 1px, transparent 1px) 0 0 / 32px 32px, #0d0718; }
+.fund-photo:not(:has(img))::before { content: ''; position: absolute; inset: 28px 28px 66px; opacity: 0.75; background: conic-gradient(from 90deg at 2px 2px, transparent 90deg, #9370db 0) no-repeat 0 0 / 26px 26px, conic-gradient(from 180deg at calc(100% - 2px) 2px, transparent 90deg, #9370db 0) no-repeat 100% 0 / 26px 26px, conic-gradient(from 0deg at 2px calc(100% - 2px), transparent 90deg, #9370db 0) no-repeat 0 100% / 26px 26px, conic-gradient(from 270deg at calc(100% - 2px) calc(100% - 2px), transparent 90deg, #9370db 0) no-repeat 100% 100% / 26px 26px; }
+.fund-photo figcaption { padding: 0 28px 24px; font-size: 0.85rem; color: #b3a9c4; }
+.fund-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fund-body { padding: 52px 52px 48px; }
+.fund-body h2 { text-wrap: balance; font-size: clamp(1.45rem, 2.3vw, 1.85rem); line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 14px; }
+.fund-body > p { color: #c9c0d8; font-size: 1rem; line-height: 1.65; }
+.fund-data { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 34px; }
+.fund-ring { position: relative; }
+.fund-ring svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fund-scale line { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1; }
+.fund-scale .quarter { stroke: rgba(255, 255, 255, 0.6); stroke-width: 1.5; }
+.fund-arc { outline: none; cursor: pointer; }
+.fund-arc circle { fill: none; pointer-events: none; }
+.fund-arc .fund-line { stroke-width: 12; stroke-linecap: round; transition: stroke-width 0.2s ease, opacity 0.2s ease; }
+.fund-arc .fund-hit { stroke: transparent; stroke-width: 44; pointer-events: stroke; }
+.fund-left .fund-line { stroke: #2b2040; }
+.fund-arc.on .fund-line { stroke-width: 17; }
+.fund.picking .fund-part:not(.on) .fund-line { opacity: 0.45; }
+.fund-arc:focus-visible .fund-line { stroke-width: 17; filter: drop-shadow(0 0 4px #fff); }
+.fund-middle { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; pointer-events: none; }
+.fund-big { font-size: 2.1rem; font-weight: 700; line-height: 1.1; }
+.fund.picking .fund-big { font-size: 1.35rem; }
+.fund-small { max-width: 62%; color: #b3a9c4; font-size: 0.8rem; line-height: 1.35; }
+.fund-list { margin: 0; }
+.fund-list dt { font-size: 0.88rem; color: #b3a9c4; }
+.fund-list dd { margin: 0; font-size: 2.1rem; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+@media (max-width: 1080px) {
+    .fund-body { padding: 40px 34px; }
+    .fund-data { grid-template-columns: 170px minmax(0, 1fr); gap: 24px; }
+    .fund-list dd { font-size: 1.6rem; }
+    .fund-big { font-size: 1.8rem; }
+    .fund.picking .fund-big { font-size: 1.1rem; }
+    .fund-small { font-size: 0.74rem; }
+}
+@media (max-width: 900px) {
+    .fund { grid-template-columns: minmax(0, 1fr); }
+    .fund-photo { order: 1; min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-top: 1px solid rgba(147, 112, 219, 0.2); }
+    .fund-photo figcaption { padding: 0 20px 16px; }
+    .fund-photo:not(:has(img))::before { inset: 20px 20px 52px; }
+}
+@media (max-width: 768px) {
+    .fund { margin-bottom: 48px; border-radius: 20px; }
+    .fund-body { padding: 28px 22px 26px; }
+    .fund-data { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 28px; }
+    .fund-ring { width: min(100%, 240px); margin: 0 auto; }
+    .fund-list { text-align: center; }
+    .fund-big { font-size: 2.2rem; }
+    .fund.picking .fund-big { font-size: 1.35rem; }
+    .fund-small { font-size: 0.82rem; }
+}
+
 /* ---------- Sponsors ---------- */
 .nx-sponsors { padding-top: 130px; }
 .nx-ring { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px 26px; align-items: center; margin-bottom: 110px; }
@@ -50,6 +106,7 @@
 /* Orbita (Shared/orbit.js). Fără JavaScript rămâne grila de mai sus. */
 .nx-orbit { display: block; position: relative; height: 800px; margin-bottom: 24px; background: radial-gradient(closest-side, rgba(138, 43, 226, 0.28), rgba(138, 43, 226, 0.08) 55%, transparent); }
 .nx-orbit .nx-center { position: absolute; left: 50%; top: 50%; width: 290px; transform: translate(-50%, -50%); padding: 0; }
+.nx-orbit .nx-center > img { aspect-ratio: 1; }
 .nx-orbit .nx-you { margin-top: 0; padding: 12px 34px; }
 .nx-orbit .nx-body { position: absolute; left: 50%; top: 50%; width: calc(156px * var(--s, 1)); will-change: transform; }
 .nx-orbit .nx-logo { height: calc(92px * var(--s, 1)); padding: 16px; }
@@ -62,6 +119,7 @@
 .nx-pause[hidden] { display: none; }
 
 .nx h2.nx-heading { font-size: clamp(1.7rem, 4vw, 2.6rem); margin-bottom: 12px; }
+.nx-heading + .nx-gallery { margin-top: 32px; }
 .nx-text { max-width: 640px; margin: 0 auto 38px; line-height: 1.7; color: #d8d3e2; }
 .nx-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; margin-bottom: 80px; }
 .nx-gallery figure { border-radius: 18px; overflow: hidden; background: #18171c; border: 1px solid rgba(255, 255, 255, 0.2); }
@@ -77,14 +135,14 @@
     .nx-ring { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; margin-bottom: 80px; }
     .nx-center { grid-column: 1 / -1; grid-row: auto; order: -1; padding: 10px 0 20px; }
     .nx-logo { height: 105px; padding: 18px; }
-    .nx-orbit { height: 700px; }
+    .nx-orbit { height: 700px; width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; }
     .nx-orbit .nx-center { width: 118px; }
     .nx-orbit .nx-center > img { width: 118px; margin: -12px 0 -10px; }
     .nx-orbit .nx-you { padding: 8px 6px; width: 118px; }
     .nx-orbit .nx-you b { font-size: 2.2rem; }
     .nx-orbit .nx-you span { font-size: 0.85rem; }
-    .nx-orbit .nx-body { width: min(76px, 21.5vw); }
-    .nx-orbit .nx-logo { height: 50px; padding: 8px; border-radius: 10px; }
+    .nx-orbit .nx-body { width: min(88px, 23vw); }
+    .nx-orbit .nx-logo { height: 56px; padding: 9px; border-radius: 10px; }
 }
 /* Când animațiile sunt oprite în sistem, plutirea rămâne, dar mai mică și mai lentă. */
 @media (prefers-reduced-motion: reduce) {

@@ -1,4 +1,4 @@
-/* Comportamentul de telefon: meniu, trecerea la pagina următoare, The Team și cronologia orizontală. */
+/* Comportamentul de telefon: meniu, The Team și cronologia orizontală. */
 (() => {
     const phone = window.matchMedia('(max-width: 768px)');
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,119 +27,14 @@
         });
     }
 
-    /* Când ești la capătul paginii și mai tragi, se deschide următoarea pagină din meniu. */
-    function setupNextPage() {
-        const links = [...document.querySelectorAll('.navbar ul li:not(.language-switcher) a')];
-        const next = links[links.findIndex(link => fileOf(link.href) === fileOf(location.href)) + 1];
-        const isInMenu = links.some(link => fileOf(link.href) === fileOf(location.href));
-        if (!isInMenu || !next) return;
-
-        const PULL = 130;
-        const strip = make('a', 'next-page');
-        strip.href = next.href;
-        strip.append(make('small', '', say('Trage în continuare pentru', 'Keep pulling for')), make('strong', '', next.textContent.trim()), make('i', ''));
-        document.body.append(strip);
-
-        const go = () => {
-            try { sessionStorage.setItem('nx-enter', '1'); } catch { /* fără animație */ }
-            document.body.classList.add('page-leave');
-            setTimeout(() => { location.href = next.href; }, calm.matches ? 0 : 230);
-        };
-        strip.addEventListener('click', event => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || !phone.matches) return;
-            event.preventDefault();
-            go();
-        });
-
-        let from = null;
-        let pull = 0;
-        const show = value => {
-            pull = value;
-            strip.style.setProperty('--pull', Math.min(1, value / PULL));
-            strip.classList.toggle('ready', value >= PULL);
-        };
-        const atEnd = () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-        const reset = () => { from = null; show(0); };
-        /* Contează doar o tragere începută când pagina era deja la capăt; o derulare obișnuită se oprește la subsol. */
-        const drag = event => {
-            if (from === null) return;
-            if (event.touches.length !== 1) { reset(); return; }
-            const y = event.touches[0].clientY;
-            if (y > from + 6 && pull === 0) { from = null; return; }
-            if (y < from && event.cancelable) event.preventDefault();
-            show(Math.max(0, from - y));
-        };
-        let listening = false;
-        const watch = () => {
-            const wanted = phone.matches && atEnd();
-            if (wanted === listening) return;
-            listening = wanted;
-            if (wanted) window.addEventListener('touchmove', drag, { passive: false });
-            else window.removeEventListener('touchmove', drag);
-        };
-        window.addEventListener('scroll', watch, { passive: true });
-        window.addEventListener('resize', watch);
-        window.addEventListener('load', watch);
-        window.addEventListener('touchstart', event => {
-            reset();
-            watch();
-            const menuOpen = document.documentElement.classList.contains('menu-is-open');
-            if (listening && !menuOpen && event.touches.length === 1) from = event.touches[0].clientY;
-        }, { passive: true });
-        window.addEventListener('touchend', () => { if (pull >= PULL) go(); else reset(); }, { passive: true });
-        window.addEventListener('touchcancel', reset, { passive: true });
-        window.addEventListener('pageshow', reset);
-        watch();
-    }
-
-    function setupEnter() {
-        let entering = false;
-        try { entering = sessionStorage.getItem('nx-enter') === '1'; sessionStorage.removeItem('nx-enter'); } catch { /* fără animație */ }
-        if (entering && phone.matches) {
-            document.body.classList.add('page-enter');
-            setTimeout(() => document.body.classList.remove('page-enter'), 600);
-        }
-        window.addEventListener('pageshow', () => document.body.classList.remove('page-leave'));
-    }
-
     function setupTeam() {
         const nav = document.querySelector('.team-nav');
-        const cards = [...document.querySelectorAll('.team-card')];
-        if (!nav || !cards.length) return;
-        document.querySelector('.title-images').append(make('p', 'team-hint', say('Apasă pe o persoană ca să-i vezi citatul.', 'Tap a person to see their quote.')));
-        const toggle = (card, open) => {
-            card.classList.toggle('open', open);
-            if (phone.matches) card.setAttribute('aria-expanded', String(open));
-        };
-        const press = card => {
-            const open = !card.classList.contains('open');
-            cards.forEach(other => { if (other.classList.contains('open')) toggle(other, false); });
-            toggle(card, open);
-        };
-        const apply = () => cards.forEach(card => {
-            if (phone.matches) {
-                card.setAttribute('role', 'button');
-                card.setAttribute('tabindex', '0');
-                card.setAttribute('aria-expanded', 'false');
-            } else {
-                card.classList.remove('open');
-                ['role', 'tabindex', 'aria-expanded'].forEach(name => card.removeAttribute(name));
-            }
-        });
-        cards.forEach(card => {
-            card.addEventListener('click', () => { if (phone.matches) press(card); });
-            card.addEventListener('keydown', event => {
-                if (phone.matches && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); press(card); }
-            });
-        });
+        if (!nav) return;
         nav.addEventListener('click', event => {
             if (!phone.matches || !event.target.closest('.team-nav-link')) return;
-            cards.forEach(card => toggle(card, false));
             const top = nav.parentElement.getBoundingClientRect().top + window.scrollY - 70;
             if (window.scrollY > top) window.scrollTo({ top, behavior: 'instant' });
         });
-        phone.addEventListener('change', apply);
-        apply();
     }
 
     function setupStory() {
@@ -215,18 +110,22 @@
             const { from } = drag;
             drag = null;
             if (event.type === 'pointercancel' || Math.abs(moved) < 12) return;
-            const steps = track.children.length - 1;
-            const step = extra / steps;
-            const began = (from - start()) / step;
-            const here = (window.scrollY - start()) / step;
-            const aim = Math.abs(moved) < step * 0.6 ? Math.round(began) + (moved > 40 ? 1 : moved < -40 ? -1 : 0) : Math.round(here);
-            window.scrollTo({ top: start() + Math.max(0, Math.min(steps, aim)) * step, behavior: calm.matches ? 'instant' : 'smooth' });
+            /* opririle: fiecare sezon vizibil și fiecare grup de animații CAD */
+            const origin = track.getBoundingClientRect().left;
+            const centre = node => { const rect = node.getBoundingClientRect(); return rect.left - origin + rect.width / 2; };
+            const nodes = [...track.querySelectorAll('.timeline-content, .cad-set')].filter(node => node.offsetWidth);
+            const stops = nodes.map(node => centre(node) - centre(nodes[0]));
+            const nearest = value => stops.reduce((best, stop, index) => (Math.abs(stop - value) < Math.abs(stops[best] - value) ? index : best), 0);
+            const began = nearest(from - start());
+            const here = nearest(window.scrollY - start());
+            const aim = here === began ? began + (moved > 40 ? 1 : moved < -40 ? -1 : 0) : here;
+            window.scrollTo({ top: start() + stops[Math.max(0, Math.min(stops.length - 1, aim))], behavior: calm.matches ? 'instant' : 'smooth' });
         };
         pin.addEventListener('pointerup', drop);
         pin.addEventListener('pointercancel', drop);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        [setupEnter, setupMenu, setupNextPage, setupTeam, setupStory, setupTimeline].forEach(run => run());
+        [setupMenu, setupTeam, setupStory, setupTimeline].forEach(run => run());
     });
 })();

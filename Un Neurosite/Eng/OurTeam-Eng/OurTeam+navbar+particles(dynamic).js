@@ -185,7 +185,7 @@ function createFloatingParticles() {
     }
 }
 
-const MAX_PARTICLES = 300;
+const MAX_PARTICLES = window.matchMedia('(max-width: 768px)').matches ? 40 : 300;
 let particlesInitialized = false;
 
 function createOrUpdateParticles(particleCount) {
