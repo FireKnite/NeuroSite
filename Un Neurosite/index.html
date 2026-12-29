@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ro" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurobotix</title>
+    <meta name="description" content="Neurobotix, echipa de robotică din Colegiul Național „Mihai Viteazul”, București.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Neurobotix">
+    <meta property="og:title" content="Neurobotix">
+    <meta property="og:description" content="Echipa de robotică din Colegiul Național „Mihai Viteazul”, București. We work for a cause, not for the applause.">
+    <script>
+        /* Pagina de start: trimite direct pe Home, în limba aleasă cu butonul RO/EN sau, prima dată, în limba telefonului. */
+        (function () {
+            var chosen = null;
+            try { chosen = localStorage.getItem('nx-lang'); } catch (e) { /* fără memorie */ }
+            var device = (navigator.languages && navigator.languages[0]) || navigator.language || 'ro';
+            var ro = chosen ? chosen === 'ro' : /^ro\b/i.test(device);
+            location.replace(ro ? 'Ro/Home-Ro/Home.html' : 'Eng/Home-Eng/Home.html');
+        })();
+    </script>
+    <link rel="stylesheet" href="Shared/fonts.css">
+    <style>
+        html { background: #000; }
+        body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; padding: 24px; box-sizing: border-box; font-family: 'Poppins', sans-serif; color: #fff; text-align: center; animation: show 0.3s 1.2s both; }
+        img { width: min(560px, 86vw); height: auto; }
+        nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+        a { min-width: 150px; padding: 14px 28px; border-radius: 12px; background: #7b35d4; color: #fff; font-weight: 600; text-decoration: none; }
+        a:hover { background: #8f4be6; }
+        a:focus-visible { outline: 3px solid #ffa500; outline-offset: 3px; }
+        /* se văd doar dacă trimiterea automată nu a mers */
+        @keyframes show { from { opacity: 0; } }
+    </style>
+    <noscript><style>body { animation: none; }</style></noscript>
+</head>
+<body>
+    <img src="images/LogoMain/NeuroBotix-1024275.png" alt="Neurobotix" width="1024" height="275">
+    <nav aria-label="Limba / Language">
+        <a href="Ro/Home-Ro/Home.html" lang="ro">Română</a>
+        <a href="Eng/Home-Eng/Home.html" lang="en">English</a>
+    </nav>
+</body>
+</html>
